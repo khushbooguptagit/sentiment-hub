@@ -1,0 +1,241 @@
+text,sentiment,language,offensive
+This blender crushes ice smoothly and cleans up effortlessly.,positive,english,non-offensive
+Genuinely impressed by how thoughtful the onboarding guide feels.,positive,english,non-offensive
+What a joyful evening catching up over great street food.,positive,english,non-offensive
+"The screenplay is witty, sharp, and deeply moving.",positive,english,non-offensive
+"Zero complaints so far, this monitor looks stunning on my desk.",positive,english,non-offensive
+So thankful to the mechanic who fixed my car before the trip.,positive,english,non-offensive
+Crisp linen sheets made every night feel like a spa getaway.,positive,english,non-offensive
+Best value mechanical keyboard I have tested all year.,positive,english,non-offensive
+Super smooth migration with zero downtime for our users.,positive,english,non-offensive
+"Their vegan brownie was fudgy, rich, and seriously addictive.",positive,english,non-offensive
+Really appreciate the prompt replacement sent free of charge.,positive,english,non-offensive
+The documentary sparked great conversations around the table.,positive,english,non-offensive
+Lightweight yet durable luggage that rolled effortlessly through terminals.,positive,english,non-offensive
+"Not a single regret purchasing the annual plan, awesome perks.",positive,english,non-offensive
+The florist crafted an extraordinary bouquet on short notice.,positive,english,non-offensive
+Delighted with the quick turnaround and attentive communication.,positive,english,non-offensive
+"The acoustic guitar sounds warm, resonant, and wonderfully balanced.",positive,english,non-offensive
+I felt completely welcomed and respected throughout the interview.,positive,english,non-offensive
+Such a refreshing thriller that kept us guessing till the credits.,positive,english,non-offensive
+Handy little tool that cuts my prep work right in half.,positive,english,non-offensive
+The seminar handout includes diagrams and a reading checklist.,neutral,english,non-offensive
+Parking costs ten dollars per hour inside the garage.,neutral,english,non-offensive
+The novel spans three hundred pages in paperback edition.,neutral,english,non-offensive
+I switched notifications to digest mode once daily.,neutral,english,non-offensive
+The bus route stops near the library and city hospital.,neutral,english,non-offensive
+"Taste was mildly seasoned, pretty typical diner fare.",neutral,english,non-offensive
+Firmware version four updates the security certificates.,neutral,english,non-offensive
+We booked a table for six people at seven thirty.,neutral,english,non-offensive
+The desk lamp offers warm and cool color temperature modes.,neutral,english,non-offensive
+Delivery estimates range between four and six business days.,neutral,english,non-offensive
+I skimmed the opening chapter before turning in for bed.,neutral,english,non-offensive
+The gym offers group classes every Tuesday and Thursday.,neutral,english,non-offensive
+It feels fairly standard compared with competing mid-range phones.,neutral,english,non-offensive
+The receipt was emailed automatically after card authorization.,neutral,english,non-offensive
+Outdoor humidity sits near sixty percent this afternoon.,neutral,english,non-offensive
+The video call lasted roughly half an hour with three teammates.,neutral,english,non-offensive
+The backpack contains one padded sleeve for a laptop.,neutral,english,non-offensive
+Some reviewers praised the soundtrack while others felt bored.,neutral,english,non-offensive
+I left the charger plugged into the outlet beside my desk.,neutral,english,non-offensive
+The exhibition covers paintings from the early nineteenth century.,neutral,english,non-offensive
+The kettle stopped boiling automatically and started leaking steam.,negative,english,non-offensive
+Frustratingly slow customer portal that times out every minute.,negative,english,non-offensive
+The noodles arrived clumped together and soaked in oil.,negative,english,non-offensive
+Completely unacceptable delay with zero explanation offered.,negative,english,non-offensive
+The smartwatch strap irritated my wrist and broke quickly.,negative,english,non-offensive
+"I did not enjoy the plot at all, felt painfully predictable.",negative,english,non-offensive
+Poorly balanced headphones that slide off whenever I tilt down.,negative,english,non-offensive
+Refund denied despite returning the defective item within hours.,negative,english,non-offensive
+The cab driver took a long detour and acted hostile.,negative,english,non-offensive
+Stale pastries and cold espresso made breakfast a huge letdown.,negative,english,non-offensive
+Software update wiped out my saved custom templates.,negative,english,non-offensive
+"Not worth half the asking price, cheaply painted plastic.",negative,english,non-offensive
+Endless robocalls from their sales team after filling one form.,negative,english,non-offensive
+The air conditioner rattles loudly and barely chills the bedroom.,negative,english,non-offensive
+Terrible seating legroom throughout a long overnight journey.,negative,english,non-offensive
+Missing screws forced me to delay assembling the bookshelf.,negative,english,non-offensive
+Horrible blurry webcam quality during important client calls.,negative,english,non-offensive
+The sauce tasted overly sour and ruined the entire wrap.,negative,english,non-offensive
+Never experienced such careless handling of a fragile shipment.,negative,english,non-offensive
+Extremely buggy checkout page rejected valid debit cards repeatedly.,negative,english,non-offensive
+यह हेडसेट पहनकर संगीत सुनने का मज़ा दोगुना हो गया।,positive,hindi,non-offensive
+आज की कक्षा बहुत रोचक और ज्ञानवर्धक रही।,positive,hindi,non-offensive
+"सुबह का नाश्ता ताज़ा, गरम और बेहद लज़ीज़ था।",positive,hindi,non-offensive
+इस डॉक्टर ने बहुत धैर्य से सारी समस्या समझी और सही इलाज दिया।,positive,hindi,non-offensive
+इतने सुंदर शहर की यात्रा जीवन भर याद रहेगी।,positive,hindi,non-offensive
+टीम ने शानदार एकजुटता दिखाकर मैच जीत लिया।,positive,hindi,non-offensive
+यह कंबल बहुत हल्का है लेकिन सर्दी में बढ़िया गर्मी देता है।,positive,hindi,non-offensive
+डिलीवरी वाला भैया बहुत विनम्र था और समय पर पहुँचा।,positive,hindi,non-offensive
+मुझे यह नई कविता पढ़कर बेहद सुकून मिला।,positive,hindi,non-offensive
+इस मिक्सर की मोटर बहुत ताकतवर और भरोसेमंद है।,positive,hindi,non-offensive
+बहुत खुशी हुई कि मेरा पुराना मित्र आज मिलने आया।,positive,hindi,non-offensive
+सफाई व्यवस्था देखकर मन वाकई प्रसन्न हो गया।,positive,hindi,non-offensive
+ग्राहक सेवा प्रतिनिधि ने मुस्कुराकर मेरी हर शंका दूर की।,positive,hindi,non-offensive
+यह ड्रेस पहनकर आत्मविश्वास और चमक दोनों बढ़ गए।,positive,hindi,non-offensive
+"कमाल का प्रदर्शन था, दर्शकों ने खड़े होकर तालियाँ बजाईं।",positive,hindi,non-offensive
+ऑनलाइन भुगतान प्रक्रिया बहुत तेज़ और सुरक्षित लगी।,positive,hindi,non-offensive
+बगीचे में खिले फूल देखकर सुबह खुशनुमा बन गई।,positive,hindi,non-offensive
+"बिल्कुल भी खराबी नहीं निकली, बेहतरीन सौदा है।",positive,hindi,non-offensive
+"यह podcast वाकई inspiring है, रोज़ सुनता हूँ।",positive,hindi,non-offensive
+"परिश्रम का मीठा फल मिला, पूरे घर में जश्न का माहौल है।",positive,hindi,non-offensive
+यह इमारत पाँच मंजिला है और मुख्य चौराहे पर बनी है।,neutral,hindi,non-offensive
+किराने की दुकान शाम साढ़े नौ बजे बंद हो जाती है।,neutral,hindi,non-offensive
+मैनेजर ने कल दोपहर तक सभी रिपोर्ट मंगाई हैं।,neutral,hindi,non-offensive
+ट्रेन का किराया स्लीपर क्लास के लिए चार सौ रुपये है।,neutral,hindi,non-offensive
+मैंने अलमारी से किताब निकालकर मेज़ पर रख दी।,neutral,hindi,non-offensive
+हल्की धूप है और हवा की रफ्तार धीमी है।,neutral,hindi,non-offensive
+यह वीडियो अंग्रेजी और हिंदी दोनों भाषाओं में उपलब्ध है।,neutral,hindi,non-offensive
+परीक्षा अगले महीने की पंद्रह तारीख से शुरू होगी।,neutral,hindi,non-offensive
+हमने नाश्ते में पोहा खाया और फिर ऑफिस चले गए।,neutral,hindi,non-offensive
+मॉनिटर की चौड़ाई चौबीस इंच है।,neutral,hindi,non-offensive
+सदस्यता शुल्क हर तीन महीने बाद काटा जाता है।,neutral,hindi,non-offensive
+पुस्तकालय में बैठकर पढ़ने की अलग व्यवस्था है।,neutral,hindi,non-offensive
+दवाई की शीशी पर इस्तेमाल के निर्देश छपे हैं।,neutral,hindi,non-offensive
+दोनों टीमों के बीच मुकाबला रविवार को खेला जाएगा।,neutral,hindi,non-offensive
+"इस फॉर्म में नाम, पता और मोबाइल नंबर भरना है।",neutral,hindi,non-offensive
+दुकान पर नया माल हर बुधवार को आता है।,neutral,hindi,non-offensive
+चाय न बहुत मीठी थी और न बहुत फीकी।,neutral,hindi,non-offensive
+मैं कल बैंक जाकर अपना पासबुक अपडेट कराऊंगा।,neutral,hindi,non-offensive
+एप्लिकेशन में लॉगआउट का बटन दाईं ओर ऊपर है।,neutral,hindi,non-offensive
+यह सामान्य आकार का स्टील का डिब्बा है।,neutral,hindi,non-offensive
+"यह गीज़र दो हफ्ते में ही खराब हो गया, पानी गर्म नहीं करता।",negative,hindi,non-offensive
+बदबूदार पानी और टूटे नल देखकर बहुत गुस्सा आया।,negative,hindi,non-offensive
+फिल्म का दूसरा भाग बहुत धीमा और उबाऊ लगा।,negative,hindi,non-offensive
+बार-बार कॉल करने पर भी सपोर्ट वाले ने फोन नहीं उठाया।,negative,hindi,non-offensive
+यह जूस बहुत खट्टा था और बिल्कुल पसंद नहीं आया।,negative,hindi,non-offensive
+बिना बताए मेरी बुकिंग रद्द करना बहुत गलत बात है।,negative,hindi,non-offensive
+पार्सल खोलते ही काँच का गिलास टूटा हुआ निकला।,negative,hindi,non-offensive
+चप्पल पहनते ही पहले ही दिन फीता टूट गया।,negative,hindi,non-offensive
+"ऑनलाइन क्लास में आवाज़ लगातार कटती रही, समझ नहीं आया।",negative,hindi,non-offensive
+"यह दुकान बिल्कुल भरोसे लायक नहीं है, दोबारा मत जाना।",negative,hindi,non-offensive
+सूप एकदम ठंडा और नमक बिना परोसा गया।,negative,hindi,non-offensive
+सड़क पर गड्ढों और जाम ने सारा सफर बर्बाद कर दिया।,negative,hindi,non-offensive
+मुझे इस किताब की लेखन शैली बिल्कुल अच्छी नहीं लगी।,negative,hindi,non-offensive
+एसी से पानी टपक रहा है और ठंडक भी नहीं हो रही।,negative,hindi,non-offensive
+कर्मचारी का रूखा रवैया देखकर बहुत निराशा हुई।,negative,hindi,non-offensive
+यह गेम फोन को बहुत गरम कर देता है और अटकता है।,negative,hindi,non-offensive
+"धोखे से अतिरिक्त चार्ज वसूल लिया गया, बेहद खराब अनुभव।",negative,hindi,non-offensive
+न तो समय पर खाना मिला और न ही पानी पूछा गया।,negative,hindi,non-offensive
+यह प्रोडक्ट मेरी उम्मीदों से बहुत नीचे निकला।,negative,hindi,offensive
+मुझसे नफरत होने लगी है इस लगातार खराब सर्विस से।,negative,hindi,non-offensive
+Ye headphones lagake music sunne ka maza double ho gaya.,positive,hinglish,non-offensive
+Aaj ki workshop kaafi informative aur mast thi.,positive,hinglish,non-offensive
+"Subah ka nashta garam, fresh aur bahut tasty tha.",positive,hinglish,non-offensive
+Doctor ne politely sab suna aur sahi dawai di.,positive,hinglish,non-offensive
+Itni khoobsurat trip zindagi bhar yaad rahegi.,positive,hinglish,non-offensive
+Team ne tagdi performance deke match jeet liya.,positive,hinglish,non-offensive
+Ye blanket halka hai par sardi me mast garam rakhta hai.,positive,hinglish,non-offensive
+Delivery bhaiya bahut humble the aur time pe aaye.,positive,hinglish,non-offensive
+Mujhe ye nayi poem padhke bada sukoon mila.,positive,hinglish,non-offensive
+Is blender ki motor strong aur reliable lagti hai.,positive,hinglish,non-offensive
+Purane dost se milke aaj dil bahut khush hua.,positive,hinglish,non-offensive
+Wahan ki cleanliness dekh ke impress ho gaya main.,positive,hinglish,non-offensive
+Support executive ne smartly mera issue solve kiya.,positive,hinglish,non-offensive
+Ye kurta pehenke confidence aur look dono badhiya lage.,positive,hinglish,non-offensive
+"Amazing show tha bhai, sabne standing ovation diya.",positive,hinglish,non-offensive
+Online UPI payment super quick aur safe laga.,positive,hinglish,non-offensive
+Garden ke flowers dekh ke morning pleasant ban gayi.,positive,hinglish,non-offensive
+"Ek bhi defect nahi nikla, totally awesome deal.",positive,hinglish,non-offensive
+"Ye podcast genuinely inspiring hai, roz sunta hoon.",positive,hinglish,non-offensive
+"Mehnat ka acha result mila, ghar me celebration mood hai.",positive,hinglish,non-offensive
+Ye building five floors ki hai aur main chowk pe hai.,neutral,hinglish,non-offensive
+Medical store raat sadhe nau baje close hota hai.,neutral,hinglish,non-offensive
+Manager ne kal afternoon tak report maangi hai.,neutral,hinglish,non-offensive
+Sleeper train ticket chaar sau rupaye ka hai.,neutral,hinglish,non-offensive
+Maine shelf se book utha ke table pe rakh di.,neutral,hinglish,non-offensive
+Halki dhoop hai aur breeze normal speed pe hai.,neutral,hinglish,non-offensive
+Ye tutorial English aur Hindi dono languages me hai.,neutral,hinglish,non-offensive
+Exam next month ki fifteenth date ko start hoga.,neutral,hinglish,non-offensive
+Humne breakfast me poha khaya aur office nikal gaye.,neutral,hinglish,non-offensive
+Monitor screen twenty four inches wide hai.,neutral,hinglish,non-offensive
+Subscription charge har teen month baad katta hai.,neutral,hinglish,non-offensive
+Reading area library me alag se bana hai.,neutral,hinglish,non-offensive
+Bottle pe usage instructions print kiye hue hain.,neutral,hinglish,non-offensive
+Next match Sunday shaam ko khela jayega.,neutral,hinglish,non-offensive
+"Form me name, address aur contact number dalna hai.",neutral,hinglish,non-offensive
+Shop pe fresh stock har Wednesday ko aata hai.,neutral,hinglish,non-offensive
+Chai na zyada meethi thi na zyada pheeki.,neutral,hinglish,non-offensive
+Main kal bank jaake passbook update karwaunga.,neutral,hinglish,non-offensive
+Logout option screen ke top right corner me hai.,neutral,hinglish,non-offensive
+Ye normal size ka steel tiffin box hai.,neutral,hinglish,non-offensive
+"Ye geyser do hafte me kharab ho gaya, pani garam nahi karta.",negative,hinglish,non-offensive
+Smelly water aur broken taps dekh ke mood off hua.,negative,hinglish,non-offensive
+Movie ka second half kaafi slow aur bore karne wala tha.,negative,hinglish,non-offensive
+Baar baar dial kiya par support ne call pick nahi kiya.,negative,hinglish,non-offensive
+Ye juice bahut sour tha aur bilkul achha nahi laga.,negative,hinglish,non-offensive
+Bina inform kiye booking cancel karna galat baat hai.,negative,hinglish,non-offensive
+Box open kiya to glass jar tuta hua nikla.,negative,hinglish,non-offensive
+Slippers ki strap pehle hi din toot gayi.,negative,hinglish,non-offensive
+"Online lecture me audio cut raha tha, kuch samajh nahi aaya.",negative,hinglish,non-offensive
+"Ye seller bilkul trustworthy nahi hai, avoid karo.",negative,hinglish,non-offensive
+Soup bilkul thanda aur bina namak ka bheja.,negative,hinglish,non-offensive
+Potholes aur traffic ne pura safar kharab kar diya.,negative,hinglish,non-offensive
+Mujhe is novel ka writing style bilkul pasand nahi aaya.,negative,hinglish,non-offensive
+AC se pani leak kar raha hai aur cooling bhi nahi hai.,negative,hinglish,non-offensive
+Staff ka rude attitude dekh ke bahut bura laga.,negative,hinglish,offensive
+Ye game phone ko garam kar deta hai aur freeze hota hai.,negative,hinglish,non-offensive
+"Extra hidden fee kaat li inhone, ghatiya experience.",negative,hinglish,non-offensive
+Na time pe khana mila na kisi ne paani pucha.,negative,hinglish,non-offensive
+Product meri expectations se kaafi neeche nikla.,negative,hinglish,non-offensive
+Mujhe nafrat ho rahi hai is lagatar bekar service se.,negative,hinglish,non-offensive
+You are a shameless hypocrite and a terrible liar.,negative,english,offensive
+"Stop being such a rude, arrogant moron.",negative,english,offensive
+You are so ugly inside and treat friends horribly.,negative,english,offensive
+Nobody can trust a selfish backstabber like you.,negative,english,offensive
+I despise how cruel and insulting your remarks are.,negative,english,offensive
+This phone charger stopped working after two weeks.,negative,english,non-offensive
+The soup was too bland and arrived cold.,negative,english,non-offensive
+"I did not enjoy the sequel, felt overly stretched.",negative,english,non-offensive
+That abandoned warehouse looks pretty ugly from the train.,negative,english,non-offensive
+Heavy delays made our airport transit exhausting.,negative,english,non-offensive
+You are an exceptionally kind and honest colleague.,positive,english,non-offensive
+I genuinely appreciate your calm and supportive advice.,positive,english,non-offensive
+The garden looks magnificent in morning sunlight.,positive,english,non-offensive
+Brilliant screenplay with deeply memorable performances.,positive,english,non-offensive
+Fastest refund confirmation I have ever received.,positive,english,non-offensive
+The conference brochure lists workshop times by room.,neutral,english,non-offensive
+Our neighbor installed new wooden shutters yesterday.,neutral,english,non-offensive
+The term hypocrite appears twice in chapter seven.,neutral,english,non-offensive
+Quarterly invoices are emailed on the fifth working day.,neutral,english,non-offensive
+The library laptop loan lasts up to four hours.,neutral,english,non-offensive
+तू बहुत बड़ा दोगला और धोखेबाज़ आदमी है।,negative,hindi,offensive
+कितना बदसूरत और घटिया स्वभाव है तेरा।,negative,hindi,offensive
+तुम बिल्कुल मूर्ख और बेशर्म इंसान हो।,negative,hindi,offensive
+तुम्हारा घटिया बर्ताव किसी को बर्दाश्त नहीं।,negative,hindi,offensive
+तुम जैसे मतलबी लोगों पर कभी विश्वास मत करो।,negative,hindi,offensive
+यह ईयरफोन एक हफ्ते में ही खराब हो गया।,negative,hindi,non-offensive
+"होटल का नाश्ता ठंडा और फीका था, मज़ा नहीं आया।",negative,hindi,non-offensive
+मुझे यह वेब सीरीज़ बिल्कुल अच्छी नहीं लगी।,negative,hindi,non-offensive
+पुरानी दीवार का पेंट उखड़ने से वह बदसूरत दिखती है।,negative,hindi,non-offensive
+लंबी बारिश की वजह से सड़क पर पानी भर गया।,negative,hindi,non-offensive
+आप वाकई बहुत नेक और ईमानदार व्यक्ति हैं।,positive,hindi,non-offensive
+तुम्हारी विनम्रता देखकर सभी बहुत खुश हुए।,positive,hindi,non-offensive
+सुबह का मौसम बेहद ताज़ा और खुशगवार है।,positive,hindi,non-offensive
+यह किताब पढ़ने में बेहद रोचक और प्रेरणादायक लगी।,positive,hindi,non-offensive
+"कस्टमर टीम ने मिनटों में समस्या सुलझा दी, धन्यवाद।",positive,hindi,non-offensive
+दुकान का नया पता मुख्य बाज़ार के पीछे है।,neutral,hindi,non-offensive
+किताब के अनुच्छेद में विश्वास और ईमानदारी की परिभाषा है।,neutral,hindi,non-offensive
+कल दोपहर की बैठक हॉल नंबर तीन में होगी।,neutral,hindi,non-offensive
+टिकट की फोटो मोबाइल में सहेज ली गई है।,neutral,hindi,non-offensive
+यह पौधा सप्ताह में दो बार पानी मांगता है।,neutral,hindi,non-offensive
+Tu bada dogla aur dhokhebaaz aadmi hai.,negative,hinglish,offensive
+Kitna badsurat aur ghatiya nature hai tera.,negative,hinglish,offensive
+Tum bilkul murkh aur besharam insaan ho.,negative,hinglish,offensive
+Tumhara ghatiya behaviour kisi ko pasand nahi.,negative,hinglish,offensive
+Tum jaise matlabi logon pe kabhi bharosa nahi kar sakte.,negative,hinglish,offensive
+Ye earphone ek week me hi dead ho gaya.,negative,hinglish,non-offensive
+"Hotel breakfast thanda aur bland tha, maza nahi aaya.",negative,hinglish,non-offensive
+Mujhe ye web series bilkul achhi nahi lagi.,negative,hinglish,non-offensive
+Purani building paint ke bina kaafi badsurat dikhti hai.,negative,hinglish,non-offensive
+Heavy rain se road pe waterlogging ho gayi.,negative,hinglish,non-offensive
+Aap sach me bahut achhe aur imandaar insaan hain.,positive,hinglish,non-offensive
+Tumhari politeness dekh ke sab log happy hue.,positive,hinglish,non-offensive
+Morning breeze ekdam fresh aur pleasant hai aaj.,positive,hinglish,non-offensive
+Ye novel padhne me bahut engaging aur inspiring thi.,positive,hinglish,non-offensive
+"Support team ne turant refund clear kar diya, thanks.",positive,hinglish,non-offensive
+Shop ka naya address main market ke peeche hai.,neutral,hinglish,non-offensive
+Chapter me trust aur honesty ki definition di gayi hai.,neutral,hinglish,non-offensive
+Kal afternoon ki meeting hall three me hogi.,neutral,hinglish,non-offensive
+Ticket image phone gallery me save kar li hai.,neutral,hinglish,non-offensive
+Ye plant hafte me do baar water maangta hai.,neutral,hinglish,non-offensive

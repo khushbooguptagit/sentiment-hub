@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sentiment AI — Multilingual Intelligence Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css?v=12" />
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">Skip to main content</a>
+  <div id="floatingTooltip" class="floating-tooltip hidden" role="tooltip"></div>
+
+  <!-- Inline Lucide SVG Sprite (crisp vector icons, 100% offline-ready) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="ic-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></symbol>
+      <symbol id="ic-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
+      <symbol id="ic-text" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></symbol>
+      <symbol id="ic-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></symbol>
+      <symbol id="ic-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h8"/><path d="M8 17h5"/></symbol>
+      <symbol id="ic-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+      <symbol id="ic-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="ic-flask" viewBox="0 0 24 24"><path d="M10 2v7.3L4.7 19.6A2 2 0 0 0 6.5 22h11a2 2 0 0 0 1.8-2.4L14 9.3V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></symbol>
+      <symbol id="ic-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></symbol>
+      <symbol id="ic-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+      <symbol id="ic-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+      <symbol id="ic-menu" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></symbol>
+      <symbol id="ic-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+      <symbol id="ic-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+      <symbol id="ic-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></symbol>
+      <symbol id="ic-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></symbol>
+      <symbol id="ic-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+      <symbol id="ic-folder" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></symbol>
+      <symbol id="ic-files" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v5h5"/><path d="M8 13h8M8 17h6"/></symbol>
+      <symbol id="ic-arrow-right" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+      <symbol id="ic-activity" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></symbol>
+      <symbol id="ic-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></symbol>
+      <symbol id="ic-meh" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="8" y1="15" x2="16" y2="15"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></symbol>
+      <symbol id="ic-frown" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M16 16s-1.5-2-4-2-4 2-4 2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></symbol>
+      <symbol id="ic-refresh" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></symbol>
+      <symbol id="ic-trash" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></symbol>
+      <symbol id="ic-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+      <symbol id="ic-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+      <symbol id="ic-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="app-layout">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- ==================== MODERN SAAS SIDEBAR ==================== -->
+    <aside class="sidebar" id="sidebar" aria-label="Application navigation">
+      <button type="button" class="sidebar-brand" data-goto="home" aria-label="Sentiment AI Home">
+        <span class="brand-logo" aria-hidden="true">
+          <svg class="lucide lucide-lg"><use href="#ic-sparkles"/></svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">Sentiment AI</span>
+          <span class="brand-sub">EN • हिंदी • Hinglish</span>
+        </span>
+        <span class="sidebar-close-btn" id="sidebarCloseBtn" role="button" tabindex="0" aria-label="Close menu">
+          <svg class="lucide lucide-sm"><use href="#ic-x"/></svg>
+        </span>
+      </button>
+
+      <nav class="sidebar-nav" id="primaryNav" aria-label="Primary navigation">
+        <span class="nav-section-label">Workspace</span>
+        <button type="button" class="nav-link active" data-tab="home">
+          <svg class="lucide"><use href="#ic-dashboard"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button type="button" class="nav-link" data-tab="analyze">
+          <svg class="lucide"><use href="#ic-text"/></svg>
+          <span>Text Analyzer</span>
+        </button>
+        <button type="button" class="nav-link" data-tab="voice">
+          <svg class="lucide"><use href="#ic-mic"/></svg>
+          <span>Voice Analyzer</span>
+        </button>
+        <button type="button" class="nav-link" data-tab="csv">
+          <svg class="lucide"><use href="#ic-file"/></svg>
+          <span>CSV Analyzer</span>
+        </button>
+        <button type="button" class="nav-link" data-tab="analytics">
+          <svg class="lucide"><use href="#ic-chart"/></svg>
+          <span>Analytics</span>
+        </button>
+        <button type="button" class="nav-link" data-tab="history">
+          <svg class="lucide"><use href="#ic-history"/></svg>
+          <span>History</span>
+          <span class="tab-count" id="historyCountBadge">0</span>
+        </button>
+
+        <span class="nav-section-label">Insights &amp; Docs</span>
+        <button type="button" class="nav-link" data-tab="evaluation">
+          <svg class="lucide"><use href="#ic-flask"/></svg>
+          <span>Model Evaluation</span>
+        </button>
+        <button type="button" class="nav-link" data-tab="how">
+          <svg class="lucide"><use href="#ic-cpu"/></svg>
+          <span>How It Works</span>
+        </button>
+        <button type="button" class="nav-link" data-tab="help">
+          <svg class="lucide"><use href="#ic-help"/></svg>
+          <span>Help &amp; Guide</span>
+        </button>
+        <button type="button" class="nav-link" data-tab="about">
+          <svg class="lucide"><use href="#ic-info"/></svg>
+          <span>About Project</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-status-row">
+          <span>Local ML Engine</span>
+          <span class="status-dot" id="sidebarStatusDot" aria-hidden="true"></span>
+        </div>
+        <span class="sidebar-engine-chip">
+          <svg class="lucide lucide-sm"><use href="#ic-shield"/></svg>
+          <span id="sidebarSttLabel">100% Private &amp; Local</span>
+        </span>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN AREA ==================== -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button
+            type="button"
+            class="icon-btn mobile-menu-btn"
+            id="mobileMenuBtn"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="sidebar"
+          >
+            <svg class="lucide"><use href="#ic-menu"/></svg>
+          </button>
+          <div class="topbar-crumb">
+            <span class="topbar-eyebrow">Sentiment AI Workspace</span>
+            <span class="topbar-title" id="topbarTitle">Dashboard</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <span class="status-pill" id="apiStatusPill" title="Flask ML backend status">
+            <span class="status-dot" id="apiStatusDot" aria-hidden="true"></span>
+            <span id="apiStatusText" class="status-label">Connecting...</span>
+          </span>
+          <button
+            type="button"
+            class="icon-btn"
+            id="themeToggle"
+            aria-label="Toggle light or dark theme"
+            title="Toggle theme"
+          >
+            <svg class="lucide" id="themeIconSvg"><use href="#ic-moon"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="app-shell" id="mainContent">
+        <!-- ==================== 1. DASHBOARD (#home) ==================== -->
+        <section class="tab-panel active" id="panel-home" aria-label="Dashboard">
+          <div class="dash-welcome">
+            <div class="dash-welcome-copy">
+              <span class="dash-badge">
+                <svg class="lucide lucide-sm"><use href="#ic-sparkles"/></svg>
+                Local Multilingual NLP • No External API
+              </span>
+              <h1 class="dash-title">Welcome to <span class="dash-title-grad">Sentiment AI</span></h1>
+              <p class="dash-desc">
+                Analyze emotions, polarity, and safety across <strong>English</strong>, <strong>Hindi (हिंदी)</strong>, and
+                <strong>Hinglish</strong> using text, live voice recordings, or multi-format documents — all running privately on your Flask ML server.
+              </p>
+            </div>
+            <div class="dash-actions">
+              <button type="button" class="btn btn-primary btn-lg" data-goto="analyze">
+                <svg class="lucide lucide-sm"><use href="#ic-text"/></svg>
+                Analyze Text
+              </button>
+              <button type="button" class="btn btn-secondary btn-lg" data-goto="voice">
+                <svg class="lucide lucide-sm"><use href="#ic-mic"/></svg>
+                Voice Studio
+              </button>
+            </div>
+          </div>
+
+          <!-- Real Session KPI Cards (computed live from localStorage history — zero fake data) -->
+          <div class="dash-kpi-grid" aria-label="Live sentiment statistics">
+            <div class="card kpi-card">
+              <div class="kpi-top-row">
+                <span class="kpi-label">Total Analyses</span>
+                <span class="kpi-icon-tile"><svg class="lucide"><use href="#ic-activity"/></svg></span>
+              </div>
+              <strong class="kpi-value" id="dashTotal">0</strong>
+              <span class="kpi-sub" id="dashTotalSub">Run an analysis to populate stats</span>
+            </div>
+            <div class="card kpi-card kpi-pos">
+              <div class="kpi-top-row">
+                <span class="kpi-label">Positive Sentiment</span>
+                <span class="kpi-icon-tile"><svg class="lucide"><use href="#ic-smile"/></svg></span>
+              </div>
+              <strong class="kpi-value" id="dashPosPct">0%</strong>
+              <span class="kpi-sub" id="dashPosCount">0 analyses</span>
+            </div>
+            <div class="card kpi-card kpi-neg">
+              <div class="kpi-top-row">
+                <span class="kpi-label">Negative Sentiment</span>
+                <span class="kpi-icon-tile"><svg class="lucide"><use href="#ic-frown"/></svg></span>
+              </div>
+              <strong class="kpi-value" id="dashNegPct">0%</strong>
+              <span class="kpi-sub" id="dashNegCount">0 analyses</span>
+            </div>
+            <div class="card kpi-card kpi-neu">
+              <div class="kpi-top-row">
+                <span class="kpi-label">Neutral Sentiment</span>
+                <span class="kpi-icon-tile"><svg class="lucide"><use href="#ic-meh"/></svg></span>
+              </div>
+              <strong class="kpi-value" id="dashNeuPct">0%</strong>
+              <span class="kpi-sub" id="dashNeuCount">0 analyses</span>
+            </div>
+          </div>
+
+          <!-- Quick Access Cards -->
+          <div class="quick-access-grid">
+            <button type="button" class="card quick-card" data-goto="analyze">
+              <span class="quick-icon"><svg class="lucide lucide-lg"><use href="#ic-text"/></svg></span>
+              <h3>Text Analyzer</h3>
+              <p>Inspect reviews, comments, or feedback with confidence %, 6-class emotion, and word-level explanations.</p>
+              <span class="quick-link">Open Analyzer <svg class="lucide lucide-sm"><use href="#ic-arrow-right"/></svg></span>
+            </button>
+            <button type="button" class="card quick-card" data-goto="voice">
+              <span class="quick-icon purple"><svg class="lucide lucide-lg"><use href="#ic-mic"/></svg></span>
+              <h3>Voice Analyzer</h3>
+              <p>Record via MediaRecorder or upload WebM, WAV, or MP3 — transcribed locally with faster-whisper.</p>
+              <span class="quick-link">Open Voice Studio <svg class="lucide lucide-sm"><use href="#ic-arrow-right"/></svg></span>
+            </button>
+            <button type="button" class="card quick-card" data-goto="csv">
+              <span class="quick-icon blue"><svg class="lucide lucide-lg"><use href="#ic-file"/></svg></span>
+              <h3>CSV &amp; File Analyzer</h3>
+              <p>Batch-analyze CSV, TXT, PDF, and DOCX files or entire folders with combined charts and CSV export.</p>
+              <span class="quick-link">Upload Files <svg class="lucide lucide-sm"><use href="#ic-arrow-right"/></svg></span>
+            </button>
+          </div>
+
+          <!-- Dashboard Chart + Recent History -->
+          <div class="dash-main-grid">
+            <div class="card chart-card">
+              <div class="card-header-row">
+                <h2 class="card-heading">Sentiment Distribution</h2>
+                <button type="button" class="text-btn" data-goto="analytics">Full Analytics →</button>
+              </div>
+              <div id="dashChartWrap">
+                <div class="donut-layout">
+                  <div id="dashDonut" class="donut-container"></div>
+                  <div id="dashDonutLegend" class="chart-legend"></div>
+                </div>
+              </div>
+              <div id="dashChartEmpty" class="empty-state-box hidden">
+                <svg class="lucide lucide-lg"><use href="#ic-chart"/></svg>
+                <strong>No analyses yet</strong>
+                <p>Analyze a sentence, voice clip, or CSV batch to see your real sentiment distribution chart here.</p>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header-row">
+                <h2 class="card-heading">Recent Analysis History</h2>
+                <button type="button" class="text-btn" data-goto="history">View All →</button>
+              </div>
+              <div id="dashRecentList" class="history-list"></div>
+            </div>
+          </div>
+
+          <!-- Live Trained Model Benchmarks Strip -->
+          <div class="card">
+            <div class="card-header-row">
+              <div>
+                <h2 class="card-heading">Live Model Benchmarks</h2>
+                <p class="panel-subtitle-sm" style="margin:2px 0 0;">Evaluated on separate unseen English, Hindi &amp; Hinglish test datasets.</p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" data-goto="evaluation">View Evaluation</button>
+            </div>
+            <div class="model-strip">
+              <div class="model-strip-item">
+                <span>Sentiment Accuracy</span>
+                <strong id="homeSentAcc">—</strong>
+                <small>Unseen 3-language test</small>
+              </div>
+              <div class="model-strip-item">
+                <span>Emotion Accuracy</span>
+                <strong id="homeEmoAcc">—</strong>
+                <small>8 emotions classified</small>
+              </div>
+              <div class="model-strip-item">
+                <span>Offensive F1</span>
+                <strong id="homeOffF1">—</strong>
+                <small>Context-aware detection</small>
+              </div>
+              <div class="model-strip-item">
+                <span>Training Samples</span>
+                <strong id="homeTrainCount">—</strong>
+                <small>EN • हिंदी • Hinglish</small>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 2. TEXT ANALYZER (#analyze) ==================== -->
+        <section class="tab-panel" id="panel-analyze" aria-label="Text Analyzer">
+          <div class="section-toolbar">
+            <div>
+              <h2 class="panel-title">Text Analyzer</h2>
+              <p class="panel-subtitle">Type, paste, or dictate any sentence, review, or comment in English, Hindi, or Hinglish.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" data-goto="voice">
+              <svg class="lucide lucide-sm"><use href="#ic-mic"/></svg>
+              Voice Studio
+            </button>
+          </div>
+
+          <div class="main-grid">
+            <div class="primary-column">
+              <div class="card input-card">
+                <div class="lang-bar">
+                  <span class="lang-bar-label" id="langSelectLabel">Language Mode</span>
+                  <div class="lang-pills" id="langPills" role="radiogroup" aria-labelledby="langSelectLabel">
+                    <button type="button" class="lang-pill active" data-lang="auto" role="radio" aria-checked="true">Auto Detect</button>
+                    <button type="button" class="lang-pill" data-lang="english" role="radio" aria-checked="false">English</button>
+                    <button type="button" class="lang-pill" data-lang="hindi" role="radio" aria-checked="false">हिंदी Hindi</button>
+                    <button type="button" class="lang-pill" data-lang="hinglish" role="radio" aria-checked="false">Hinglish</button>
+                  </div>
+                </div>
+
+                <div class="card-header-row">
+                  <label for="textInput" class="card-label">Text to Analyze</label>
+                  <div class="input-header-right">
+                    <button
+                      type="button"
+                      class="mic-inline-btn"
+                      id="inlineMicBtn"
+                      aria-pressed="false"
+                      title="Record audio and transcribe locally"
+                    >
+                      <span class="mic-dot hidden" id="inlineMicDot" aria-hidden="true"></span>
+                      <span id="inlineMicLabel">🎙️ Voice Input</span>
+                    </button>
+                    <div class="counter-group" aria-live="polite">
+                      <span id="wordCount">0 words</span>
+                      <span aria-hidden="true">•</span>
+                      <span id="charCount">0 / 5,000</span>
+                    </div>
+                  </div>
+                </div>
+
+                <textarea
+                  id="textInput"
+                  class="text-input"
+                  rows="6"
+                  maxlength="5000"
+                  placeholder="Enter a customer review, social post, or sentence to analyze...&#10;Examples:&#10;• I am so excited for the launch tonight!&#10;• मुझे यह फिल्म बहुत अच्छी लगी।&#10;• Ye app baar baar crash hota hai, bahut pareshan ho gaya!"
+                ></textarea>
+
+                <div class="alert alert-info hidden" id="inlineVoiceStatus" role="status" aria-live="polite"></div>
+
+                <div class="examples-section">
+                  <span class="examples-label">Quick examples</span>
+                  <div class="example-chips" id="exampleChips">
+                    <button type="button" class="chip chip-neutral" data-example="The food was excellent but the service was terrible.">🍽️ Aspects (Mixed)</button>
+                    <button type="button" class="chip chip-positive" data-example="I am so excited for our concert trip tonight, cannot wait! 🤩">Excited (EN)</button>
+                    <button type="button" class="chip chip-negative" data-example="I am terrified of walking home alone in the dark 😱">Fear (EN)</button>
+                    <button type="button" class="chip chip-negative" data-example="I found a bug in my soup, absolutely disgusting 🤮">Disgust (EN)</button>
+                    <button type="button" class="chip chip-neutral" data-example="Whoa, I cannot believe we won first prize unexpectedly! 😲">Surprise (EN)</button>
+                    <button type="button" class="chip chip-positive" data-example="यह फिल्म वाकई बहुत शानदार है, मुझे बेहद पसंद आई!">हिंदी Positive</button>
+                    <button type="button" class="chip chip-negative" data-example="तुम बहुत घटिया इंसान हो, शर्म आनी चाहिए।">हिंदी Insult</button>
+                    <button type="button" class="chip chip-positive" data-example="Ye movie ekdam mast hai, full paisa vasool!">Hinglish Positive</button>
+                    <button type="button" class="chip chip-negative" data-example="Mujhe ye bilkul pasand nahi aaya, bahut bekar hai.">Hinglish Negative</button>
+                  </div>
+                </div>
+
+                <div class="alert alert-error hidden" id="errorAlert" role="alert">
+                  <span aria-hidden="true">⚠️</span>
+                  <span id="errorMessage"></span>
+                </div>
+
+                <div class="action-row">
+                  <button type="button" class="btn btn-primary" id="analyzeBtn">
+                    <span class="btn-spinner hidden" id="btnSpinner" aria-hidden="true"></span>
+                    <span id="analyzeBtnText">Analyze Sentiment</span>
+                  </button>
+                  <button type="button" class="btn btn-secondary" id="clearBtn">Clear</button>
+                  <span class="shortcut-hint">Shortcut: <kbd>Ctrl</kbd> + <kbd>Enter</kbd></span>
+                </div>
+              </div>
+
+              <!-- Shared Result Card -->
+              <div class="card result-card hidden" id="resultCard" aria-live="polite">
+                <div class="result-top" id="resultBanner">
+                  <div class="result-emoji-wrap">
+                    <span class="result-emoji" id="resultEmoji" aria-hidden="true">😊</span>
+                  </div>
+                  <div class="result-summary">
+                    <div class="result-eyebrow-row">
+                      <span class="result-eyebrow">Predicted Sentiment</span>
+                      <span class="lang-detected-pill" id="detectedLangPill">English</span>
+                      <span class="emotion-pill hidden" id="emotionPill">Happiness</span>
+                      <span class="offensive-pill non-offensive hidden" id="offensivePill">Non-Offensive</span>
+                    </div>
+                    <div class="result-headline-row">
+                      <h2 class="result-label" id="resultLabel">Positive</h2>
+                      <span class="confidence-pill" id="confidencePill">90.0% confidence</span>
+                      <span class="result-timestamp" id="resultTimestamp"></span>
+                    </div>
+                    <p class="result-excerpt" id="resultExcerpt"></p>
+                    <div class="explanation-box hidden" id="explanationBox">
+                      <span class="explanation-label">Why this prediction?</span>
+                      <span id="explanationText"></span>
+                      <div class="feature-weights-row hidden" id="featureWeightsRow"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Aspect-Based Sentiment Analysis (shown when aspects detected) -->
+                <div class="aspects-section hidden" id="aspectsSection">
+                  <h3 class="section-subtitle">Aspect-Based Sentiment Breakdown</h3>
+                  <div class="aspects-grid" id="aspectsGrid"></div>
+                </div>
+
+                <div class="breakdown-grid">
+                  <div class="breakdown-section">
+                    <h3 class="section-subtitle">Sentiment Confidence Breakdown</h3>
+                    <div class="bar-list">
+                      <div class="bar-item">
+                        <div class="bar-meta"><span class="bar-name">😊 Positive</span><span class="bar-value" id="scorePositive">0.0%</span></div>
+                        <div class="bar-track"><div class="bar-fill fill-positive" id="barPositive"></div></div>
+                      </div>
+                      <div class="bar-item">
+                        <div class="bar-meta"><span class="bar-name">😐 Neutral</span><span class="bar-value" id="scoreNeutral">0.0%</span></div>
+                        <div class="bar-track"><div class="bar-fill fill-neutral" id="barNeutral"></div></div>
+                      </div>
+                      <div class="bar-item">
+                        <div class="bar-meta"><span class="bar-name">😞 Negative</span><span class="bar-value" id="scoreNegative">0.0%</span></div>
+                        <div class="bar-track"><div class="bar-fill fill-negative" id="barNegative"></div></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="breakdown-section" id="emotionBreakdownSection">
+                    <h3 class="section-subtitle">Emotion Probabilities</h3>
+                    <div class="bar-list" id="emotionBars"></div>
+                  </div>
+                </div>
+
+                <div class="result-footer-actions">
+                  <button type="button" class="btn btn-secondary btn-sm" id="analyzeAnotherBtn">Analyze Another</button>
+                  <button type="button" class="btn btn-secondary btn-sm" data-goto="analytics">Open Analytics</button>
+                </div>
+              </div>
+            </div>
+
+            <aside class="side-column">
+              <div class="card info-card">
+                <h2 class="card-heading">Model Snapshot</h2>
+                <p class="info-text">Real scikit-learn pipelines evaluated on separate unseen test sets.</p>
+                <dl class="metrics-grid">
+                  <div class="metric-tile"><dt>Sentiment Acc</dt><dd id="metricAccuracy">—</dd></div>
+                  <div class="metric-tile"><dt>Emotion Acc</dt><dd id="metricEmotionAcc">—</dd></div>
+                  <div class="metric-tile"><dt>Negative F1</dt><dd id="metricNegF1">—</dd></div>
+                  <div class="metric-tile"><dt>Offensive F1</dt><dd id="metricOffF1">—</dd></div>
+                </dl>
+                <div class="algo-tag" id="algoTag">Hybrid Word+Char TF-IDF + Calibrated Linear SVM</div>
+                <button type="button" class="link-btn" data-goto="evaluation">View Full Evaluation &amp; Matrix →</button>
+              </div>
+
+              <div class="card history-card">
+                <div class="card-header-row">
+                  <h2 class="card-heading">Recent Analyses</h2>
+                  <button type="button" class="text-btn hidden" id="clearHistoryQuickBtn">Clear</button>
+                </div>
+                <div id="historyQuickList" class="history-list">
+                  <p class="empty-state">Your recent predictions with timestamps will appear here.</p>
+                </div>
+                <button type="button" class="link-btn hidden" id="viewAllHistoryBtn" data-goto="history">Open Full History →</button>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ==================== 3. VOICE ANALYZER (#voice) ==================== -->
+        <section class="tab-panel" id="panel-voice" aria-label="Voice Analyzer">
+          <div class="section-toolbar">
+            <div>
+              <h2 class="panel-title">Voice Analyzer</h2>
+              <p class="panel-subtitle">Record directly from your mic (or upload WebM, WAV, MP3) — transcribed <strong>locally</strong> with <code>faster-whisper</code> and analyzed automatically.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" data-goto="help">
+              <svg class="lucide lucide-sm"><use href="#ic-help"/></svg>
+              Voice Help
+            </button>
+          </div>
+
+          <div class="alert alert-warning hidden" id="voiceSecureBanner" role="alert">
+            <span aria-hidden="true">🔒</span>
+            <div>
+              <strong>Microphone access requires HTTPS or localhost.</strong>
+              Open this app at <code>http://127.0.0.1:5000</code>, <code>http://localhost:5000</code>, or over <code>HTTPS</code>. You can still upload an audio file or type text below.
+            </div>
+          </div>
+
+          <div class="alert alert-warning hidden" id="voiceUnsupportedBanner" role="alert">
+            <span aria-hidden="true">ℹ️</span>
+            <div id="voiceUnsupportedText">
+              <strong>Live microphone recording is unavailable in this browser.</strong>
+              You can upload an audio file (<code>.webm</code>, <code>.wav</code>, <code>.mp3</code>) or type/paste text directly below.
+            </div>
+          </div>
+
+          <div class="main-grid">
+            <div class="primary-column">
+              <div class="card voice-studio-card">
+                <div class="voice-controls-top">
+                  <label class="field-inline">
+                    <span>Speech Language</span>
+                    <select id="voiceLangSelect" class="select-input">
+                      <option value="auto">Auto Detect (EN / हिंदी)</option>
+                      <option value="en-IN">English (India) — en-IN</option>
+                      <option value="en-US">English (US) — en-US</option>
+                      <option value="hi-IN">हिंदी Hindi — hi-IN</option>
+                    </select>
+                    <span class="voice-lang-note" id="voiceEngineNote">Local engine: faster-whisper (base) — no Google cloud needed</span>
+                  </label>
+
+                  <div class="recording-status-box" id="recordingStatusBox" role="status" aria-live="polite">
+                    <span class="rec-indicator" id="recIndicator" aria-hidden="true"></span>
+                    <span id="recordingStatusText">Ready to record</span>
+                  </div>
+                </div>
+
+                <div class="voice-stage">
+                  <button
+                    type="button"
+                    class="mic-hero-btn"
+                    id="voiceHeroMicBtn"
+                    aria-label="Start or stop voice recording"
+                  >
+                    <svg class="lucide lucide-xl"><use href="#ic-mic"/></svg>
+                  </button>
+
+                  <!-- Real-time Web Audio API Waveform Visualizer -->
+                  <div class="voice-waveform" id="voiceWaveform" aria-hidden="true">
+                    <span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span>
+                    <span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span>
+                    <span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span>
+                    <span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span>
+                  </div>
+
+                  <div class="voice-timer" id="voiceTimer" aria-live="off">00:00</div>
+
+                  <div class="voice-btn-group">
+                    <button type="button" class="btn btn-primary" id="startRecordBtn">● Start Recording</button>
+                    <button type="button" class="btn btn-secondary" id="stopRecordBtn" disabled>
+                      <svg class="lucide lucide-sm"><use href="#ic-stop"/></svg>
+                      Stop Recording
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="retryRecordBtn">
+                      <svg class="lucide lucide-sm"><use href="#ic-refresh"/></svg>
+                      Retry Recording
+                    </button>
+                    <input
+                      type="file"
+                      id="voiceAudioFileInput"
+                      class="sr-only-input"
+                      accept=".webm,.wav,.mp3,.ogg,.m4a,.mp4,.flac,audio/*"
+                    />
+                    <label for="voiceAudioFileInput" class="btn btn-secondary" id="uploadAudioLabel">
+                      <svg class="lucide lucide-sm"><use href="#ic-music"/></svg>
+                      Upload Audio
+                    </label>
+                  </div>
+
+                  <p class="voice-interim hidden" id="voiceInterimText" aria-live="polite"></p>
+                  <audio controls id="voiceAudioPreview" class="voice-audio-preview hidden" aria-label="Recorded audio playback"></audio>
+                </div>
+
+                <div class="alert alert-error hidden" id="voiceErrorAlert" role="alert">
+                  <span aria-hidden="true">⚠️</span>
+                  <span id="voiceErrorMessage"></span>
+                </div>
+
+                <div class="alert alert-success hidden" id="voiceSuccessAlert" role="status">
+                  <span aria-hidden="true">✅</span>
+                  <span id="voiceSuccessMessage"></span>
+                </div>
+
+                <div class="voice-fallback-box hidden" id="voiceFallbackBox" role="note">
+                  <strong>Fallback available:</strong> You can type or paste any English, Hindi, or Hinglish sentence directly into the box below and click <strong>Analyze Sentiment</strong>.
+                </div>
+
+                <div class="card-header-row" style="margin-top: 16px;">
+                  <label for="voiceTranscript" class="card-label">Recognized Text (Editable)</label>
+                  <span class="counter-group" id="voiceWordCount">0 words</span>
+                </div>
+                <textarea
+                  id="voiceTranscript"
+                  class="text-input"
+                  rows="4"
+                  maxlength="5000"
+                  placeholder="Click 'Start Recording' and speak clearly, upload a WebM/WAV/MP3 file, or type/paste text manually..."
+                ></textarea>
+
+                <div class="action-row">
+                  <button type="button" class="btn btn-primary" id="analyzeVoiceBtn">
+                    <span class="btn-spinner hidden" id="voiceSpinner" aria-hidden="true"></span>
+                    <span id="analyzeVoiceBtnText">Analyze Sentiment</span>
+                  </button>
+                  <button type="button" class="btn btn-secondary" id="clearVoiceBtn">Clear</button>
+                  <button type="button" class="btn btn-secondary hidden" id="voiceResetBtn">Record Another</button>
+                </div>
+              </div>
+
+              <!-- Voice Result Card -->
+              <div class="card result-card hidden" id="voiceResultCard" aria-live="polite">
+                <div class="result-top" id="voiceResultBanner">
+                  <div class="result-emoji-wrap">
+                    <span class="result-emoji" id="voiceResultEmoji" aria-hidden="true">😊</span>
+                  </div>
+                  <div class="result-summary">
+                    <div class="result-eyebrow-row">
+                      <span class="result-eyebrow">Voice Analysis Result</span>
+                      <span class="lang-detected-pill" id="voiceDetectedLangPill">English</span>
+                      <span class="emotion-pill hidden" id="voiceEmotionPill">Happiness</span>
+                      <span class="offensive-pill non-offensive hidden" id="voiceOffensivePill">Non-Offensive</span>
+                    </div>
+                    <div class="result-headline-row">
+                      <h2 class="result-label" id="voiceResultLabel">Positive</h2>
+                      <span class="confidence-pill" id="voiceConfidencePill">90.0% confidence</span>
+                    </div>
+                    <p class="result-excerpt" id="voiceResultExcerpt"></p>
+                    <div class="explanation-box hidden" id="voiceExplanationBox">
+                      <span class="explanation-label">Why this prediction?</span>
+                      <span id="voiceExplanationText"></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="breakdown-section" style="margin-top:16px;">
+                  <h3 class="section-subtitle">Sentiment Confidence Breakdown</h3>
+                  <div class="bar-list" id="voiceSentBars"></div>
+                </div>
+              </div>
+            </div>
+
+            <aside class="side-column">
+              <div class="card info-card">
+                <h2 class="card-heading">Local Voice Recognition</h2>
+                <ul class="clean-list">
+                  <li>Works in <strong>Chrome, Edge, Brave, Opera &amp; Firefox</strong> on desktop and Android — no Google cloud speech endpoint required.</li>
+                  <li>Audio is captured via <code>MediaRecorder</code> and sent to your local Flask server (<code>/api/transcribe</code>).</li>
+                  <li>Supports <strong>WebM, WAV, MP3, OGG, M4A &amp; FLAC</strong> (up to 15 MB).</li>
+                  <li>Sentiment, emotion &amp; offensive checks run <strong>automatically</strong> right after transcription.</li>
+                  <li>Edit the transcribed text and click <strong>Analyze Sentiment</strong> anytime to re-score.</li>
+                </ul>
+                <p class="privacy-note">
+                  <strong>100% private &amp; local:</strong> Both <code>faster-whisper</code> transcription and sentiment inference run on your machine with zero API keys.
+                </p>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ==================== 4. CSV & FILE ANALYZER (#csv) ==================== -->
+        <section class="tab-panel" id="panel-csv" aria-label="CSV and File Analyzer">
+          <div class="section-toolbar">
+            <div>
+              <h2 class="panel-title">CSV &amp; File Analyzer</h2>
+              <p class="panel-subtitle">Batch-analyze <strong>CSV</strong>, <strong>TXT</strong>, <strong>PDF</strong>, and <strong>DOCX</strong> files — single CSV, multiple files, or nested folders.</p>
+            </div>
+            <a href="/api/sample-csv" class="btn btn-secondary btn-sm" download="sample_multilingual_reviews.csv">
+              <svg class="lucide lucide-sm"><use href="#ic-download"/></svg>
+              Sample CSV
+            </a>
+          </div>
+
+          <div class="card csv-upload-card">
+            <div class="upload-mode-tabs" id="uploadModeTabs" role="tablist" aria-label="Upload mode">
+              <button type="button" class="upload-mode-tab active" data-upload-mode="csv" role="tab" aria-selected="true">
+                <svg class="lucide lucide-sm"><use href="#ic-file"/></svg> Upload CSV
+              </button>
+              <button type="button" class="upload-mode-tab" data-upload-mode="files" role="tab" aria-selected="false">
+                <svg class="lucide lucide-sm"><use href="#ic-files"/></svg> Upload Files
+              </button>
+              <button type="button" class="upload-mode-tab" data-upload-mode="folder" role="tab" aria-selected="false">
+                <svg class="lucide lucide-sm"><use href="#ic-folder"/></svg> Upload Folder
+              </button>
+            </div>
+
+            <!-- MODE 1: SINGLE CSV -->
+            <div class="upload-mode-pane active" id="mode-pane-csv" role="tabpanel">
+              <div class="dropzone" id="csvDropzone" aria-label="CSV upload drop area">
+                <input type="file" id="csvFileInput" class="sr-only-input" accept=".csv,text/csv,application/vnd.ms-excel" />
+                <input type="file" id="csvFolderInput" class="sr-only-input" webkitdirectory directory multiple />
+                <div class="dropzone-icon-wrap" aria-hidden="true"><svg class="lucide lucide-lg"><use href="#ic-upload"/></svg></div>
+                <p class="dropzone-title" id="dropzoneTitle">Drag &amp; drop a CSV file here, or browse your computer</p>
+                <p class="dropzone-sub">Preserves all original CSV columns and appends sentiment predictions (max 5 MB / 1,000 rows).</p>
+                <div class="dropzone-buttons">
+                  <label for="csvFileInput" class="btn btn-primary btn-sm" id="browseCsvFileLabel">Browse CSV File</label>
+                  <label for="csvFolderInput" class="btn btn-secondary btn-sm" id="browseCsvFolderLabel">Pick CSV from Folder</label>
+                </div>
+              </div>
+
+              <div class="folder-files-box hidden" id="folderFilesBox">
+                <div class="card-header-row">
+                  <strong class="card-label" id="folderFilesTitle">CSV files found in folder:</strong>
+                  <button type="button" class="text-btn" id="clearFolderListBtn">Close</button>
+                </div>
+                <div class="folder-file-list" id="folderFileList"></div>
+              </div>
+
+              <div class="selected-file-bar hidden" id="selectedFileBar">
+                <div class="selected-file-meta">
+                  <span class="format-badge fmt-csv">CSV</span>
+                  <strong id="selectedFileName">file.csv</strong>
+                  <span class="file-size-tag" id="selectedFileSize">0 KB</span>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm btn-danger-outline" id="removeCsvBtn">Remove</button>
+              </div>
+
+              <div class="alert alert-error hidden" id="csvErrorAlert" role="alert">
+                <span aria-hidden="true">⚠️</span><span id="csvErrorMessage"></span>
+              </div>
+
+              <div class="csv-preview-card hidden" id="csvPreviewCard">
+                <div class="card-header-row">
+                  <div>
+                    <h3 class="card-heading">CSV Preview (First 5 Rows)</h3>
+                    <p class="panel-subtitle-sm" id="csvPreviewMeta" style="margin-bottom:0;">—</p>
+                  </div>
+                </div>
+                <div class="alert alert-warning hidden" id="csvColumnWarn" role="status" style="margin-top:10px;margin-bottom:10px;">
+                  <span aria-hidden="true">ℹ️</span>
+                  <span>Could not confidently detect the text column. Please choose the right column below before analyzing.</span>
+                </div>
+                <div class="csv-controls">
+                  <label class="field-inline">
+                    <span>Text Column</span>
+                    <select id="csvColumnSelect" class="select-input"></select>
+                  </label>
+                  <label class="field-inline">
+                    <span>Language Mode</span>
+                    <select id="csvLangSelect" class="select-input">
+                      <option value="auto">Auto Detect</option>
+                      <option value="english">English</option>
+                      <option value="hindi">हिंदी Hindi</option>
+                      <option value="hinglish">Hinglish</option>
+                    </select>
+                  </label>
+                  <button type="button" class="btn btn-primary" id="analyzeCsvBtn" disabled>
+                    <span class="btn-spinner hidden" id="csvSpinner" aria-hidden="true"></span>
+                    <span id="analyzeCsvText">Analyze CSV</span>
+                  </button>
+                </div>
+                <div class="progress-wrap hidden" id="csvProgressWrap" aria-live="polite">
+                  <div class="progress-track"><div class="progress-bar" id="csvProgressBar"></div></div>
+                  <span class="progress-label" id="csvProgressLabel">Uploading &amp; analyzing...</span>
+                </div>
+                <div class="table-scroll" style="margin-top:12px;">
+                  <table class="data-table compact-table" id="csvPreviewTable">
+                    <thead id="csvPreviewHead"></thead>
+                    <tbody id="csvPreviewBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- MODE 2: MULTIPLE FILES -->
+            <div class="upload-mode-pane" id="mode-pane-files" role="tabpanel">
+              <div class="dropzone" id="multiDropzone" aria-label="Multiple files drop area">
+                <input
+                  type="file"
+                  id="multiFileInput"
+                  class="sr-only-input"
+                  accept=".csv,.txt,.pdf,.docx,text/csv,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                  multiple
+                />
+                <div class="dropzone-icon-wrap" aria-hidden="true"><svg class="lucide lucide-lg"><use href="#ic-files"/></svg></div>
+                <p class="dropzone-title">Drag &amp; drop multiple files, or browse across folders</p>
+                <p class="dropzone-sub">
+                  Supported: <span class="format-badge fmt-csv">CSV</span>
+                  <span class="format-badge fmt-txt">TXT</span>
+                  <span class="format-badge fmt-pdf">PDF</span>
+                  <span class="format-badge fmt-docx">DOCX</span>
+                  — max 20 files, 10 MB/file, 25 MB total.
+                </p>
+                <div class="dropzone-buttons">
+                  <label for="multiFileInput" class="btn btn-primary btn-sm" id="browseMultiFilesLabel">Browse Files</label>
+                </div>
+              </div>
+            </div>
+
+            <!-- MODE 3: FOLDER UPLOAD -->
+            <div class="upload-mode-pane" id="mode-pane-folder" role="tabpanel">
+              <div class="alert alert-warning hidden" id="folderUnsupportedBanner" role="status">
+                <span aria-hidden="true">ℹ️</span>
+                <span>Your browser does not support direct folder selection (<code>webkitdirectory</code>). Please use <strong>Upload Files</strong> instead.</span>
+              </div>
+              <div class="dropzone" id="folderDropzone" aria-label="Folder upload area">
+                <input type="file" id="multiFolderInput" class="sr-only-input" webkitdirectory directory multiple />
+                <div class="dropzone-icon-wrap" aria-hidden="true"><svg class="lucide lucide-lg"><use href="#ic-folder"/></svg></div>
+                <p class="dropzone-title">Select a folder to scan nested subfolders automatically</p>
+                <p class="dropzone-sub">
+                  Detects <span class="format-badge fmt-csv">CSV</span>
+                  <span class="format-badge fmt-txt">TXT</span>
+                  <span class="format-badge fmt-pdf">PDF</span>
+                  <span class="format-badge fmt-docx">DOCX</span>
+                  and reports any skipped unsupported files before processing.
+                </p>
+                <div class="dropzone-buttons">
+                  <label for="multiFolderInput" class="btn btn-primary btn-sm" id="browseMultiFolderLabel">Choose Folder</label>
+                  <button type="button" class="btn btn-secondary btn-sm" id="fallbackToFilesBtn">Use Upload Files Instead</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Shared Multi-File Queue & Preview -->
+            <div id="multiQueueSection" class="hidden">
+              <div class="alert alert-error hidden" id="multiErrorAlert" role="alert">
+                <span aria-hidden="true">⚠️</span><span id="multiErrorMessage"></span>
+              </div>
+              <div class="alert alert-success hidden" id="multiSuccessAlert" role="status">
+                <span aria-hidden="true">✅</span><span id="multiSuccessMessage"></span>
+              </div>
+              <div class="queue-header">
+                <div>
+                  <strong class="card-label" id="multiQueueSummary">0 files selected</strong>
+                  <span class="panel-subtitle-sm" id="multiQueueSize" style="margin:0 0 0 8px;">0 KB</span>
+                </div>
+                <div class="toolbar-actions">
+                  <button type="button" class="btn btn-secondary btn-sm" id="previewMultiBtn" disabled>Preview Extracted Text</button>
+                  <button type="button" class="btn btn-secondary btn-sm btn-danger-outline" id="clearMultiQueueBtn">Clear All</button>
+                </div>
+              </div>
+              <div class="selected-queue-list" id="multiQueueList"></div>
+              <div class="skipped-files-box hidden" id="multiClientSkippedBox">
+                <strong class="card-label" id="multiClientSkippedTitle">Skipped unsupported files:</strong>
+                <div class="skipped-file-list" id="multiClientSkippedList"></div>
+              </div>
+              <div class="csv-preview-card hidden" id="multiPreviewCard">
+                <div class="card-header-row">
+                  <div>
+                    <h3 class="card-heading">Extracted Text Preview</h3>
+                    <p class="panel-subtitle-sm" id="multiPreviewMeta" style="margin-bottom:0;">—</p>
+                  </div>
+                </div>
+                <div id="multiPreviewList" class="multi-preview-grid"></div>
+              </div>
+              <div class="csv-controls">
+                <label class="field-inline">
+                  <span>Language Mode</span>
+                  <select id="multiLangSelect" class="select-input">
+                    <option value="auto">Auto Detect</option>
+                    <option value="english">English</option>
+                    <option value="hindi">हिंदी Hindi</option>
+                    <option value="hinglish">Hinglish</option>
+                  </select>
+                </label>
+                <button type="button" class="btn btn-primary" id="analyzeMultiBtn" disabled>
+                  <span class="btn-spinner hidden" id="multiSpinner" aria-hidden="true"></span>
+                  <span id="analyzeMultiText">Analyze Selected Files</span>
+                </button>
+              </div>
+              <div class="progress-wrap hidden" id="multiProgressWrap" aria-live="polite">
+                <div class="progress-track"><div class="progress-bar" id="multiProgressBar"></div></div>
+                <span class="progress-label" id="multiProgressLabel">Extracting text &amp; running ML models...</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Single CSV Results -->
+          <div id="csvResultsWrap" class="hidden">
+            <div class="kpi-grid">
+              <div class="card kpi-card"><span class="kpi-label">Analyzed Rows</span><strong class="kpi-value" id="csvTotal">0</strong><span class="kpi-sub" id="csvMetaInfo">Skipped: 0</span></div>
+              <div class="card kpi-card kpi-pos"><span class="kpi-label">Positive</span><strong class="kpi-value" id="csvPosPct">0%</strong><span class="kpi-sub" id="csvPosCount">0 rows</span></div>
+              <div class="card kpi-card kpi-neu"><span class="kpi-label">Neutral</span><strong class="kpi-value" id="csvNeuPct">0%</strong><span class="kpi-sub" id="csvNeuCount">0 rows</span></div>
+              <div class="card kpi-card kpi-neg"><span class="kpi-label">Negative</span><strong class="kpi-value" id="csvNegPct">0%</strong><span class="kpi-sub" id="csvNegCount">0 rows</span></div>
+              <div class="card kpi-card"><span class="kpi-label">Avg Confidence</span><strong class="kpi-value" id="csvAvgConf">0%</strong><span class="kpi-sub" id="csvOffCount">0 offensive</span></div>
+            </div>
+            <div class="charts-grid">
+              <div class="card chart-card"><h3 class="card-heading">Batch Sentiment Distribution</h3><div class="donut-layout"><div id="csvDonut" class="donut-container"></div><div id="csvDonutLegend" class="chart-legend"></div></div></div>
+              <div class="card chart-card"><h3 class="card-heading">Batch Word Cloud</h3><div id="csvWordCloud" class="word-cloud word-cloud-sm"></div></div>
+            </div>
+            <div class="card table-card">
+              <div class="table-toolbar">
+                <div class="filter-group">
+                  <input type="search" id="csvSearchInput" class="search-input" placeholder="Search analyzed rows..." />
+                  <select id="csvFilterSelect" class="select-input">
+                    <option value="all">All Sentiments</option>
+                    <option value="positive">Positive</option>
+                    <option value="neutral">Neutral</option>
+                    <option value="negative">Negative</option>
+                    <option value="offensive">Offensive Only</option>
+                  </select>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" id="exportCsvBtn">
+                  <svg class="lucide lucide-sm"><use href="#ic-download"/></svg>
+                  Export Results CSV
+                </button>
+                <button type="button" class="btn btn-primary btn-sm" id="exportCsvPdfBtn">
+                  <svg class="lucide lucide-sm"><use href="#ic-file"/></svg>
+                  PDF Report
+                </button>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead><tr><th>#</th><th>Text</th><th>Lang</th><th>Sentiment</th><th>Conf.</th><th>Emotion</th><th>Safety</th></tr></thead>
+                  <tbody id="csvTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Combined Multi-File Results -->
+          <div id="multiResultsWrap" class="hidden">
+            <div class="alert alert-warning hidden" id="multiServerSkippedBox" role="status" style="margin-bottom:16px;">
+              <span aria-hidden="true">ℹ️</span><div id="multiServerSkippedContent"></div>
+            </div>
+            <div class="kpi-grid">
+              <div class="card kpi-card"><span class="kpi-label">Analyzed Segments</span><strong class="kpi-value" id="multiTotal">0</strong><span class="kpi-sub" id="multiMetaInfo">0 files</span></div>
+              <div class="card kpi-card kpi-pos"><span class="kpi-label">Positive</span><strong class="kpi-value" id="multiPosPct">0%</strong><span class="kpi-sub" id="multiPosCount">0 items</span></div>
+              <div class="card kpi-card kpi-neu"><span class="kpi-label">Neutral</span><strong class="kpi-value" id="multiNeuPct">0%</strong><span class="kpi-sub" id="multiNeuCount">0 items</span></div>
+              <div class="card kpi-card kpi-neg"><span class="kpi-label">Negative</span><strong class="kpi-value" id="multiNegPct">0%</strong><span class="kpi-sub" id="multiNegCount">0 items</span></div>
+              <div class="card kpi-card"><span class="kpi-label">Avg Confidence</span><strong class="kpi-value" id="multiAvgConf">0%</strong><span class="kpi-sub" id="multiOffCount">0 offensive</span></div>
+            </div>
+            <div class="card info-card" style="margin-bottom:18px;">
+              <h3 class="card-heading">Per-File Breakdown</h3>
+              <div class="per-file-grid" id="multiPerFileGrid"></div>
+            </div>
+            <div class="charts-grid">
+              <div class="card chart-card"><h3 class="card-heading">Combined Sentiment Distribution</h3><div class="donut-layout"><div id="multiDonut" class="donut-container"></div><div id="multiDonutLegend" class="chart-legend"></div></div></div>
+              <div class="card chart-card"><h3 class="card-heading">Combined Word Cloud</h3><div id="multiWordCloud" class="word-cloud word-cloud-sm"></div></div>
+            </div>
+            <div class="card table-card">
+              <div class="table-toolbar">
+                <div class="filter-group">
+                  <input type="search" id="multiSearchInput" class="search-input" placeholder="Search text or filename..." />
+                  <select id="multiSourceFilter" class="select-input"><option value="all">All Source Files</option></select>
+                  <select id="multiSentFilter" class="select-input">
+                    <option value="all">All Sentiments</option>
+                    <option value="positive">Positive</option>
+                    <option value="neutral">Neutral</option>
+                    <option value="negative">Negative</option>
+                    <option value="offensive">Offensive Only</option>
+                  </select>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" id="exportMultiBtn">
+                  <svg class="lucide lucide-sm"><use href="#ic-download"/></svg>
+                  Download Combined CSV
+                </button>
+                <button type="button" class="btn btn-primary btn-sm" id="exportMultiPdfBtn">
+                  <svg class="lucide lucide-sm"><use href="#ic-file"/></svg>
+                  PDF Report
+                </button>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead><tr><th>#</th><th>Source File</th><th>Type</th><th>Text / Sentence</th><th>Lang</th><th>Sentiment</th><th>Conf.</th><th>Emotion</th><th>Safety</th></tr></thead>
+                  <tbody id="multiTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 5. ANALYTICS (#analytics) ==================== -->
+        <section class="tab-panel" id="panel-analytics" aria-label="Analytics Dashboard">
+          <div class="section-toolbar">
+            <div>
+              <h2 class="panel-title">Analytics</h2>
+              <p class="panel-subtitle">Real statistics computed live from your analyzed data — zero hardcoded numbers.</p>
+            </div>
+            <div class="toolbar-actions" style="align-items:center;">
+              <div class="source-switch" id="analyticsSourceSwitch">
+                <button type="button" class="lang-pill active" data-source="history">Session History</button>
+                <button type="button" class="lang-pill" data-source="csv">Latest File Batch</button>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="exportAnalyticsPdfBtn">
+                <svg class="lucide lucide-sm"><use href="#ic-download"/></svg>
+                Export PDF Report
+              </button>
+            </div>
+          </div>
+
+          <div class="card empty-panel-card hidden" id="analyticsEmpty">
+            <div class="empty-icon" aria-hidden="true"><svg class="lucide lucide-lg"><use href="#ic-chart"/></svg></div>
+            <h3>No analytics data yet</h3>
+            <p>Analyze text, voice recordings, or upload a CSV/document batch to unlock live charts and the multilingual word cloud.</p>
+            <div class="empty-actions">
+              <button type="button" class="btn btn-primary" data-goto="analyze">Analyze Text</button>
+              <button type="button" class="btn btn-secondary" data-goto="voice">Voice Analyzer</button>
+            </div>
+          </div>
+
+          <div id="analyticsContent">
+            <div class="kpi-grid">
+              <div class="card kpi-card"><span class="kpi-label">Total Analyzed</span><strong class="kpi-value" id="kpiTotal">0</strong><span class="kpi-sub" id="kpiSourceLabel">From session history</span></div>
+              <div class="card kpi-card kpi-pos"><span class="kpi-label">Positive</span><strong class="kpi-value" id="kpiPosPct">0%</strong><span class="kpi-sub" id="kpiPosCount">0 items</span></div>
+              <div class="card kpi-card kpi-neu"><span class="kpi-label">Neutral</span><strong class="kpi-value" id="kpiNeuPct">0%</strong><span class="kpi-sub" id="kpiNeuCount">0 items</span></div>
+              <div class="card kpi-card kpi-neg"><span class="kpi-label">Negative</span><strong class="kpi-value" id="kpiNegPct">0%</strong><span class="kpi-sub" id="kpiNegCount">0 items</span></div>
+              <div class="card kpi-card"><span class="kpi-label">Avg Confidence</span><strong class="kpi-value" id="kpiAvgConf">0%</strong><span class="kpi-sub" id="kpiOffCount">0 offensive flagged</span></div>
+            </div>
+
+            <div class="charts-grid">
+              <div class="card chart-card">
+                <h3 class="card-heading">Sentiment Distribution (Pie / Donut)</h3>
+                <div class="donut-layout"><div id="analyticsDonut" class="donut-container"></div><div id="analyticsDonutLegend" class="chart-legend"></div></div>
+              </div>
+              <div class="card chart-card">
+                <h3 class="card-heading">Positive, Neutral &amp; Negative Counts (Bar Chart)</h3>
+                <div id="analyticsVerticalBars" class="vbar-chart"></div>
+              </div>
+              <div class="card chart-card"><h3 class="card-heading">Emotion Breakdown</h3><div id="analyticsEmotionBars" class="dist-bars"></div></div>
+              <div class="card chart-card"><h3 class="card-heading">Language Distribution</h3><div id="analyticsLangBars" class="dist-bars"></div></div>
+            </div>
+
+            <div class="card chart-card" style="margin-bottom:18px;">
+              <div class="card-header-row">
+                <div>
+                  <h3 class="card-heading">Sentiment Trends Over Time</h3>
+                  <p class="panel-subtitle-sm" style="margin:2px 0 0;">Computed from real timestamps across your analyzed records.</p>
+                </div>
+                <div class="wc-legend"><span class="wc-dot pos">Positive</span><span class="wc-dot neu">Neutral</span><span class="wc-dot neg">Negative</span></div>
+              </div>
+              <div id="analyticsTrendChart" class="vbar-chart"></div>
+            </div>
+
+            <div class="charts-grid">
+              <div class="card chart-card">
+                <h3 class="card-heading">Most Common Positive Terms</h3>
+                <div id="topPositiveTerms" class="top-terms-list"></div>
+              </div>
+              <div class="card chart-card">
+                <h3 class="card-heading">Most Common Negative Terms</h3>
+                <div id="topNegativeTerms" class="top-terms-list"></div>
+              </div>
+            </div>
+
+            <div class="card wordcloud-card" style="margin-bottom:18px;">
+              <div class="card-header-row">
+                <div>
+                  <h3 class="card-heading">Multilingual Word Cloud</h3>
+                  <p class="panel-subtitle-sm">Hover any term for frequency &amp; sentiment mix. Supports English, हिंदी &amp; Hinglish.</p>
+                </div>
+                <div class="wc-legend"><span class="wc-dot pos">Positive</span><span class="wc-dot neu">Neutral</span><span class="wc-dot neg">Negative</span></div>
+              </div>
+              <div id="analyticsWordCloud" class="word-cloud"></div>
+            </div>
+
+            <div class="card table-card">
+              <div class="card-header-row">
+                <h3 class="card-heading">Recent Analyzed Entries</h3>
+                <button type="button" class="btn btn-secondary btn-sm" data-goto="history">Open Full History</button>
+              </div>
+              <div id="analyticsRecentTable" class="table-scroll"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 6. HISTORY (#history) ==================== -->
+        <section class="tab-panel" id="panel-history" aria-label="Analysis History">
+          <div class="section-toolbar">
+            <div>
+              <h2 class="panel-title">Analysis History</h2>
+              <p class="panel-subtitle">Timestamped history stored privately inside your browser.</p>
+            </div>
+            <div class="toolbar-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="exportHistoryBtn">
+                <svg class="lucide lucide-sm"><use href="#ic-download"/></svg>
+                Export CSV
+              </button>
+              <button type="button" class="btn btn-primary btn-sm" id="exportHistoryPdfBtn">
+                <svg class="lucide lucide-sm"><use href="#ic-file"/></svg>
+                PDF Report
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm btn-danger-outline" id="clearAllHistoryBtn">
+                <svg class="lucide lucide-sm"><use href="#ic-trash"/></svg>
+                Clear All
+              </button>
+            </div>
+          </div>
+          <div class="card table-card">
+            <div class="table-toolbar">
+              <div class="filter-group">
+                <input type="search" id="historySearchInput" class="search-input" placeholder="Search history..." />
+                <select id="historySentFilter" class="select-input">
+                  <option value="all">All Sentiments</option>
+                  <option value="positive">Positive</option>
+                  <option value="neutral">Neutral</option>
+                  <option value="negative">Negative</option>
+                  <option value="offensive">Offensive Only</option>
+                </select>
+                <select id="historyLangFilter" class="select-input">
+                  <option value="all">All Languages</option>
+                  <option value="english">English</option>
+                  <option value="hindi">हिंदी Hindi</option>
+                  <option value="hinglish">Hinglish</option>
+                </select>
+              </div>
+            </div>
+            <div id="fullHistoryList" class="history-full-list"></div>
+          </div>
+        </section>
+
+        <!-- ==================== 7. MODEL EVALUATION (#evaluation) ==================== -->
+        <section class="tab-panel" id="panel-evaluation" aria-label="Model Evaluation">
+          <div class="section-toolbar">
+            <div>
+              <h2 class="panel-title">Model Evaluation</h2>
+              <p class="panel-subtitle">Real accuracy, F1-scores, and confusion matrices measured on separate unseen held-out test sets.</p>
+            </div>
+          </div>
+          <div class="kpi-grid">
+            <div class="card kpi-card"><span class="kpi-label">Sentiment Test Acc</span><strong class="kpi-value" id="evalAcc">—</strong><span class="kpi-sub" id="evalTestMeta">Held-out test set</span></div>
+            <div class="card kpi-card"><span class="kpi-label">Macro Precision</span><strong class="kpi-value" id="evalPrec">—</strong><span class="kpi-sub">Balanced across classes</span></div>
+            <div class="card kpi-card"><span class="kpi-label">Macro Recall</span><strong class="kpi-value" id="evalRec">—</strong><span class="kpi-sub">Sensitivity average</span></div>
+            <div class="card kpi-card"><span class="kpi-label">Macro F1-Score</span><strong class="kpi-value" id="evalF1">—</strong><span class="kpi-sub" id="evalNegF1">Negative F1: —</span></div>
+            <div class="card kpi-card"><span class="kpi-label">Emotion Test Acc</span><strong class="kpi-value" id="evalEmoAcc">—</strong><span class="kpi-sub" id="evalEmoF1">Macro F1: —</span></div>
+          </div>
+          <div class="charts-grid">
+            <div class="card chart-card">
+              <h3 class="card-heading">Sentiment Confusion Matrix</h3>
+              <p class="panel-subtitle-sm">Rows = Actual label, Columns = Predicted label</p>
+              <div id="sentimentMatrixWrap" class="matrix-wrap"></div>
+            </div>
+            <div class="card chart-card">
+              <h3 class="card-heading">Per-Language Test Accuracy</h3>
+              <p class="panel-subtitle-sm">Independent evaluation across English, Hindi &amp; Hinglish</p>
+              <div id="evalLangBars" class="dist-bars"></div>
+              <div class="improvement-banner hidden" id="improvementBanner"></div>
+              <div class="sub-eval-grid">
+                <div class="sub-eval-box"><span class="sub-eval-label">Offensive Detection</span><strong id="evalOffAcc">—</strong><span id="evalOffDetail" class="sub-eval-sub">—</span></div>
+                <div class="sub-eval-box"><span class="sub-eval-label">Emotion Detection</span><strong id="evalEmoBoxAcc">—</strong><span id="evalEmoDetail" class="sub-eval-sub">—</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="charts-grid">
+            <div class="card chart-card">
+              <h3 class="card-heading">Emotion Confusion Matrix</h3>
+              <p class="panel-subtitle-sm">8-class multilingual emotion classifier evaluation</p>
+              <div id="emotionMatrixWrap" class="matrix-wrap"></div>
+            </div>
+            <div class="card chart-card">
+              <h3 class="card-heading">Model Comparison (5-Fold CV)</h3>
+              <p class="panel-subtitle-sm">Why Hybrid Word+Char TF-IDF + Calibrated Linear SVM was selected</p>
+              <div class="table-scroll">
+                <table class="data-table compact-table">
+                  <thead><tr><th>Model</th><th>CV Acc</th><th>CV F1</th><th>Val F1</th></tr></thead>
+                  <tbody id="comparisonTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 8. HOW IT WORKS (#how) ==================== -->
+        <section class="tab-panel" id="panel-how" aria-label="How It Works">
+          <div class="section-toolbar">
+            <div>
+              <h2 class="panel-title">How It Works</h2>
+              <p class="panel-subtitle">Behind the scenes of your local multilingual NLP &amp; speech-to-text pipeline.</p>
+            </div>
+          </div>
+          <div class="steps-grid">
+            <div class="card step-card"><span class="step-num">1</span><h3>Text, Voice or Files</h3><p>Analyze text directly, record via MediaRecorder + local faster-whisper, or upload CSV, TXT, PDF, and DOCX files.</p></div>
+            <div class="card step-card"><span class="step-num">2</span><h3>Clean &amp; Detect Language</h3><p>Unicode-safe preprocessing preserves Devanagari scripts, normalizes Hinglish spellings, and keeps negation words intact.</p></div>
+            <div class="card step-card"><span class="step-num">3</span><h3>Hybrid TF-IDF Features</h3><p>Combines <strong>word n-grams (1–2)</strong> for phrases like <em>“not good”</em> with <strong>char n-grams (3–5)</strong> for spelling variants.</p></div>
+            <div class="card step-card"><span class="step-num">4</span><h3>Calibrated ML Classifiers</h3><p>Three real scikit-learn models predict Sentiment, Offensive Status, and 6-Class Emotion with calibrated probabilities.</p></div>
+          </div>
+          <div class="card info-card" style="margin-top:20px;">
+            <h3 class="card-heading">Live Pipeline Specifications</h3>
+            <div class="spec-grid">
+              <div class="spec-item"><span>Sentiment Algorithm</span><strong id="howSentAlgo">—</strong></div>
+              <div class="spec-item"><span>Emotion Algorithm</span><strong id="howEmoAlgo">—</strong></div>
+              <div class="spec-item"><span>Offensive Algorithm</span><strong id="howOffAlgo">—</strong></div>
+              <div class="spec-item"><span>Feature Dimensions</span><strong id="howFeatures">—</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 9. HELP & GUIDE (#help) ==================== -->
+        <section class="tab-panel" id="panel-help" aria-label="Help and User Guide">
+          <div class="section-toolbar">
+            <div>
+              <h2 class="panel-title">Help &amp; User Guide</h2>
+              <p class="panel-subtitle">Beginner-friendly tutorials, voice setup tips, FAQs, and troubleshooting.</p>
+            </div>
+          </div>
+          <div class="card help-intro-card">
+            <h3>What is Sentiment Analysis?</h3>
+            <p><strong>Sentiment Analysis</strong> is an AI / NLP technique that determines whether text expresses a <strong>positive</strong>, <strong>neutral</strong>, or <strong>negative</strong> opinion.</p>
+            <div class="sentiment-explain-grid">
+              <div class="explain-tile pos"><span class="explain-emoji" aria-hidden="true">😊</span><h4>Positive</h4><p>Praise, joy, or satisfaction. Example: <em>“I love this app, super fast!”</em></p></div>
+              <div class="explain-tile neu"><span class="explain-emoji" aria-hidden="true">😐</span><h4>Neutral</h4><p>Objective or factual text. Example: <em>“The meeting is tomorrow.”</em></p></div>
+              <div class="explain-tile neg"><span class="explain-emoji" aria-hidden="true">😞</span><h4>Negative</h4><p>Dissatisfaction, anger, sadness, or insults. Example: <em>“Broke in two days.”</em></p></div>
+            </div>
+          </div>
+          <div class="card help-card">
+            <h3>Step-by-Step Quick Start</h3>
+            <div class="tutorial-grid">
+              <div class="tutorial-col"><h4>Text Analyzer</h4><ol class="clean-list ordered"><li>Open <strong>Text Analyzer</strong> from the sidebar.</li><li>Leave Language on <strong>Auto Detect</strong> (or pick EN/HI/HING).</li><li>Enter text or click a quick example chip.</li><li>Click <strong>Analyze Sentiment</strong> (or <kbd>Ctrl</kbd> + <kbd>Enter</kbd>).</li></ol></div>
+              <div class="tutorial-col"><h4>Voice Analyzer</h4><ol class="clean-list ordered"><li>Open <strong>Voice Analyzer</strong> and pick a language.</li><li>Click <strong>Start Recording</strong> and allow mic permission.</li><li>Click <strong>Stop Recording</strong> — local <code>faster-whisper</code> transcribes &amp; analyzes automatically!</li><li>Or use <strong>Upload Audio</strong> for any WebM/WAV/MP3 file.</li></ol></div>
+            </div>
+          </div>
+          <div class="card help-card" style="margin-top:20px;">
+            <h3>Frequently Asked Questions</h3>
+            <div class="faq-list">
+              <details class="faq-item"><summary>Does Sentiment AI use paid external APIs?</summary><p>No. Both sentiment analysis and local <code>faster-whisper</code> speech-to-text run 100% locally on your Flask server with zero API keys.</p></details>
+              <details class="faq-item"><summary>Why does Voice Analyzer work in Brave and Firefox now?</summary><p>It captures audio directly with <code>MediaRecorder</code> and transcribes locally on Flask instead of relying on Google's blocked browser cloud speech endpoint.</p></details>
+              <details class="faq-item"><summary>Which file formats are supported?</summary><p>Single CSV mode accepts <code>.csv</code>. Multi-file &amp; folder modes accept <code>.csv</code>, <code>.txt</code>, <code>.pdf</code> (text-based), and <code>.docx</code>.</p></details>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 10. ABOUT PROJECT (#about) ==================== -->
+        <section class="tab-panel" id="panel-about" aria-label="About Project">
+          <div class="section-toolbar">
+            <div>
+              <h2 class="panel-title">About Sentiment AI</h2>
+              <p class="panel-subtitle">Architecture, technologies, and dataset summary.</p>
+            </div>
+          </div>
+          <div class="charts-grid">
+            <div class="card info-card">
+              <h3>Project Overview</h3>
+              <p><strong>Sentiment AI</strong> is a full-stack multilingual NLP web application built for real-world text, voice, and document sentiment analysis across <strong>English</strong>, <strong>Hindi</strong>, and <strong>Hinglish</strong>.</p>
+              <div class="tech-pills">
+                <span class="tech-pill">Python 3</span>
+                <span class="tech-pill">Flask REST API</span>
+                <span class="tech-pill">scikit-learn</span>
+                <span class="tech-pill">Hybrid TF-IDF</span>
+                <span class="tech-pill">Calibrated Linear SVM</span>
+                <span class="tech-pill">faster-whisper STT</span>
+                <span class="tech-pill">MediaRecorder API</span>
+                <span class="tech-pill">HTML5 / CSS3 / JS</span>
+              </div>
+            </div>
+            <div class="card info-card">
+              <h3>Dataset &amp; Evaluation Summary</h3>
+              <dl class="metrics-grid">
+                <div class="metric-tile"><dt>Sentiment Train</dt><dd id="aboutTrainSize">—</dd></div>
+                <div class="metric-tile"><dt>Sentiment Test</dt><dd id="aboutTestSize">—</dd></div>
+                <div class="metric-tile"><dt>Emotion Train</dt><dd id="aboutEmoTrain">—</dd></div>
+                <div class="metric-tile"><dt>Emotion Test</dt><dd id="aboutEmoTest">—</dd></div>
+              </dl>
+              <div class="action-row">
+                <button type="button" class="btn btn-primary btn-sm" data-goto="evaluation">View Model Evaluation</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-goto="how">How It Works</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <p>Sentiment AI • Python, Flask, scikit-learn &amp; local faster-whisper • Multilingual NLP Suite</p>
+      </footer>
+    </div>
+  </div>
+
+  <script src="script.js?v=12"></script>
+</body>
+</html>

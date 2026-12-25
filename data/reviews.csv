@@ -1,0 +1,181 @@
+text,sentiment
+"I absolutely love this product, it exceeded all my expectations!",positive
+"Best purchase I have made all year, totally worth the money.",positive
+"Amazing quality and super fast delivery. Very happy with my order.",positive
+"This app is so easy to use and saves me a lot of time every day.",positive
+"Fantastic customer service, they solved my issue in five minutes.",positive
+"I am really impressed with how smooth and reliable this feels.",positive
+"Great movie with a heartwarming story and brilliant acting.",positive
+"The food was delicious and the staff were warm and welcoming.",positive
+"Works perfectly right out of the box, highly recommended!",positive
+"Couldn't be happier with the results, definitely buying again.",positive
+"Everything arrived in great condition and looks even better in person.",positive
+"Wonderful experience from start to finish, five stars!",positive
+"The battery lasts all day and charges really quickly.",positive
+"Super helpful tutorial, I finally understand this topic clearly.",positive
+"Lovely design, feels sturdy, and performs like a dream.",positive
+"I had a fantastic time at the concert, the energy was incredible.",positive
+"Very satisfied with the upgrade, everything runs much faster now.",positive
+"This book kept me hooked until the very last page.",positive
+"Clean interface, zero bugs, and exactly the features I needed.",positive
+"Support team went above and beyond to help me get set up.",positive
+"Not bad at all, I am actually pretty pleased with this!",positive
+"The sound quality is crisp and clear even at high volume.",positive
+"Really appreciate how thoughtfully packaged this item was.",positive
+"One of the best cafes in town, great coffee and cozy vibe.",positive
+"Simple, fast, and effective. Does the job brilliantly.",positive
+"I enjoyed every minute of it, will definitely come back soon.",positive
+"Top-notch craftsmanship, you can tell they care about quality.",positive
+"So glad I switched to this service, it has been rock solid.",positive
+"The new update made everything feel much more polished and snappy.",positive
+"Exceeds expectations on both performance and value for money.",positive
+"This jacket fits nicely and keeps me warm in cold weather.",positive
+"Friendly team, quick response, and transparent pricing.",positive
+"Awesome game with stunning visuals and fun gameplay.",positive
+"I feel much more organized since I started using this tool.",positive
+"Brilliant idea executed really well, kudos to the developers.",positive
+"The hotel room was spotless with a gorgeous view of the city.",positive
+"Easy setup process, I had it running in under two minutes.",positive
+"Really good value compared to other brands I have tried.",positive
+"The teacher explained everything patiently and made learning fun.",positive
+"My kids love it and play with it for hours every afternoon.",positive
+"Reliable performance every single time, never lets me down.",positive
+"So comfortable to wear all day without any irritation.",positive
+"Love the color options and the soft, durable fabric.",positive
+"Quick checkout and hassle-free returns make shopping here a joy.",positive
+"Incredible improvement over the previous version, great job!",positive
+"The restaurant had quick service and generous portion sizes.",positive
+"Really happy with how accurate the predictions are.",positive
+"Nice surprise gift quality, my friend loved it immediately.",positive
+"Smooth experience, intuitive controls, and very responsive.",positive
+"This course helped me land my first internship, forever grateful.",positive
+"Excellent build quality and very quiet while running.",positive
+"I smile every time I use it, honestly such a good buy.",positive
+"Great atmosphere and tasty dessert menu, will visit again.",positive
+"Prompt delivery and polite courier, seamless experience.",positive
+"Definitely worth every penny, I recommend it to everyone.",positive
+"So refreshing to use software that just works properly.",positive
+"The camera takes sharp photos even in low light.",positive
+"Very happy with the color, size, and overall finish.",positive
+"A delightful read full of useful insights and practical tips.",positive
+"Outstanding performance, handles heavy tasks effortlessly.",positive
+"The package arrived on Tuesday afternoon.",neutral
+"It is an average product that does what the description says.",neutral
+"The movie was okay, neither great nor terrible.",neutral
+"I received the order yesterday and have not tried it yet.",neutral
+"Standard shipping took five business days as expected.",neutral
+"The app works fine, though nothing about it really stands out.",neutral
+"Quality is decent for the price, pretty much what I expected.",neutral
+"We had lunch there around noon and then left for the meeting.",neutral
+"The instructions are basic and cover the main setup steps.",neutral
+"It is fine for everyday use, nothing too fancy.",neutral
+"The update changed the layout slightly but kept the same features.",neutral
+"The store is open from nine in the morning until eight at night.",neutral
+"It fits as listed on the size chart.",neutral
+"The lecture covered chapters three and four of the textbook.",neutral
+"Neither impressed nor disappointed, just an ordinary experience.",neutral
+"Battery life is about average compared to similar phones.",neutral
+"The color looks slightly darker than in the photo, otherwise okay.",neutral
+"I bought this as a backup option and kept it in the drawer.",neutral
+"Service was acceptable, we waited about ten minutes for a table.",neutral
+"The report contains quarterly sales figures and basic charts.",neutral
+"It does the job, nothing more and nothing less.",neutral
+"The weather today is partly cloudy with mild wind.",neutral
+"Installation took roughly ten minutes using the default settings.",neutral
+"Some parts were interesting, while other parts felt a bit slow.",neutral
+"I am still testing the features and will decide later.",neutral
+"It comes with a charger cable and a short printed manual.",neutral
+"The meeting was rescheduled from Monday to Wednesday morning.",neutral
+"Pretty standard experience overall, nothing unexpected happened.",neutral
+"The hotel is located two blocks away from the train station.",neutral
+"Works as advertised, no major complaints and no big surprises.",neutral
+"I watched the first episode last night and might continue later.",neutral
+"The interface looks plain and straightforward.",neutral
+"Shipping cost five dollars and tracking updated once a day.",neutral
+"It is a regular notebook with lined pages and a cardboard cover.",neutral
+"The coffee was warm and tasted like normal drip coffee.",neutral
+"Version two supports both Windows and macOS computers.",neutral
+"Half of the team attended in person and the rest joined online.",neutral
+"The size is medium, which matches standard measurements.",neutral
+"There are three color choices available on the product page.",neutral
+"Not amazing, not awful, just somewhere right in the middle.",neutral
+"The document was uploaded to the shared folder this morning.",neutral
+"I read the summary before starting the assignment.",neutral
+"It performs adequately for light browsing and emails.",neutral
+"The event begins at six and ends around nine in the evening.",neutral
+"No strong feelings about it either way.",neutral
+"The box included the main unit, screws, and a quick start card.",neutral
+"Our flight landed on time at gate twelve.",neutral
+"It looks okay on the desk and takes up minimal space.",neutral
+"The restaurant serves vegetarian and non-vegetarian dishes.",neutral
+"Prices are similar to other shops in the neighborhood.",neutral
+"I checked the settings menu and left everything at default.",neutral
+"The class has thirty students and meets twice a week.",neutral
+"Audio volume is moderate and fine for a quiet room.",neutral
+"The parcel weighed about two kilograms according to the label.",neutral
+"They offer email support during weekday business hours.",neutral
+"It is acceptable for short-term use.",neutral
+"The presentation lasted twenty minutes followed by questions.",neutral
+"Nothing special to report, everything went as usual.",neutral
+"The chair is firm and has standard height adjustment.",neutral
+"I finished setting up my account and logged out.",neutral
+"This product broke after just two days of normal use.",negative
+"Terrible experience, I want a full refund immediately.",negative
+"Worst customer service I have ever dealt with, completely unhelpful.",negative
+"The app keeps crashing every time I try to open my profile.",negative
+"Not good at all, very disappointed with the cheap quality.",negative
+"Delivery was delayed by two weeks with zero communication.",negative
+"The food arrived cold and tasted awful.",negative
+"Complete waste of money, do not buy this.",negative
+"I regret purchasing this, it does not work as promised.",negative
+"So frustrating! The website froze twice during checkout.",negative
+"Very poor build quality, feels flimsy and poorly assembled.",negative
+"The movie was boring, way too long, and had a terrible ending.",negative
+"Battery drains in less than two hours even with light use.",negative
+"Horrible smell right out of the package and faded after one wash.",negative
+"Customer support ignored my emails for over a week.",negative
+"Extremely slow performance, takes forever to load simple pages.",negative
+"I am very unhappy with how my complaint was handled.",negative
+"Missing parts inside the box and no response from the seller.",negative
+"The instructions make no sense and the app is full of bugs.",negative
+"Overpriced for what you get, definitely not worth it.",negative
+"Loud annoying buzzing sound that drives me crazy.",negative
+"The screen scratched easily on the very first day.",negative
+"Awful hotel room, dirty bathroom and noisy hallway all night.",negative
+"Stopped working completely after the latest update.",negative
+"Very bad experience, I will never order from here again.",negative
+"Unreliable and constantly disconnects from Bluetooth.",negative
+"The jacket ripped along the seam after wearing it twice.",negative
+"Rude staff and painfully slow service, left before dessert.",negative
+"Totally useless feature that broke things that used to work.",negative
+"Disappointing quality, looks nothing like the pictures online.",negative
+"Cannot even log in without getting an error message.",negative
+"Too many pop-up ads make this app unusable.",negative
+"The charger overheated and stopped working after a week.",negative
+"Poor packaging led to a cracked screen upon arrival.",negative
+"This book was dull, repetitive, and hard to finish.",negative
+"They charged my card twice and still have not fixed it.",negative
+"Not happy at all, the size is way off and feels uncomfortable.",negative
+"Constantly freezes and loses all my unsaved work.",negative
+"Terrible sound quality with heavy static and distortion.",negative
+"Would not recommend this to anyone, save your money.",negative
+"The return process is a nightmare and full of hidden fees.",negative
+"Really bad taste, ended up throwing most of it away.",negative
+"Weak signal and drops calls multiple times a day.",negative
+"Broken zipper right out of the bag, awful quality control.",negative
+"The tutorial is outdated and none of the commands work.",negative
+"Unacceptable delay and the order was still wrong when it arrived.",negative
+"Feels cheap and uncomfortable, gave me a headache after an hour.",negative
+"Zero stars if I could, completely let down by this brand.",negative
+"The update ruined the design and removed useful features.",negative
+"Confusing navigation and terrible user experience overall.",negative
+"Painfully slow shipping and damaged outer box.",negative
+"Never worked properly from day one, total disappointment.",negative
+"The fabric feels rough and shrank dramatically in the wash.",negative
+"Bad value for money, much cheaper options work way better.",negative
+"Support agent disconnected the chat before answering my question.",negative
+"Very noisy fan even when the laptop is completely idle.",negative
+"Hated the ending, felt rushed and pointless.",negative
+"The lid leaks everywhere inside my backpack.",negative
+"Defective unit received twice in a row, giving up on this store.",negative
+"Worst app update in years, laggy and full of glitches.",negative
