@@ -33,11 +33,18 @@ from __future__ import annotations
 import csv
 import io
 import json
+import sys
 import threading
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+
+# Ensure sibling modules inside backend/ resolve both when run directly
+# (`python app.py`) and when imported as a package by Vercel (`backend.app:app`).
+_BACKEND_DIR = str(Path(__file__).resolve().parent)
+if _BACKEND_DIR not in sys.path:
+    sys.path.insert(0, _BACKEND_DIR)
 
 import joblib
 import numpy as np

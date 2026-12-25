@@ -1,0 +1,30 @@
+[project]
+name = "sentiment-analysis-app"
+version = "1.0.0"
+description = "Multilingual Sentiment AI Intelligence Platform (English, Hindi, Hinglish) powered by Flask and scikit-learn."
+requires-python = ">=3.11"
+dependencies = [
+    "flask>=3.0.0",
+    "flask-cors>=4.0.0",
+    "scikit-learn>=1.3.0",
+    "scipy>=1.11.0",
+    "pandas>=2.0.0",
+    "numpy>=1.24.0",
+    "joblib>=1.3.0",
+    "pypdf>=4.0.0",
+    "python-docx>=1.1.0",
+    "reportlab>=4.0.0",
+]
+
+[project.optional-dependencies]
+# Local offline speech-to-text (kept optional to stay within Vercel serverless bundle limits)
+voice = [
+    "faster-whisper>=1.1.0",
+]
+# Legacy root Streamlit demo (app.py)
+streamlit = [
+    "streamlit>=1.30.0",
+]
+
+[tool.vercel]
+entrypoint = "backend.app:app"
