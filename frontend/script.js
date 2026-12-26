@@ -1013,8 +1013,16 @@ function startBrowserSpeechRecognition(mode) {
     if (code === "no-speech" || code === "aborted") return;
     if (code === "not-allowed" || code === "service-not-allowed") {
       showVoiceError(mode, "Microphone permission denied. Allow Microphone access in your browser settings and try again.");
+    } else if (code === "network") {
+      const isBrave = Boolean(navigator.brave);
+      showVoiceError(
+        mode,
+        isBrave
+          ? "Brave Browser blocks built-in voice recognition (Google speech service). Please open https://sentiment-hub-black.vercel.app/ in Google Chrome or Microsoft Edge for live mic input, or type/paste text below."
+          : "Browser speech service could not be reached (blocked by browser/VPN/firewall). Try Google Chrome or Microsoft Edge, or type/paste text below."
+      );
     } else {
-      showVoiceError(mode, `Browser voice recognition error (${code || "unknown"}). Try Chrome/Edge or type text below.`);
+      showVoiceError(mode, `Browser voice recognition error (${code || "unknown"}). Try Google Chrome or Microsoft Edge, or type/paste text below.`);
     }
   };
 
