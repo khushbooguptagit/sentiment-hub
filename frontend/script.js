@@ -48,6 +48,19 @@ let backendSttInfo = null;
 let discardRecordingOnStop = false;
 let audioCtx = null;
 let waveRafId = null;
+let browserRecognition = null;
+let browserFinalTranscript = "";
+let usingBrowserSpeech = false;
+
+function getSpeechRecognitionCtor() {
+  return window.SpeechRecognition || window.webkitSpeechRecognition || null;
+}
+function hasBrowserSpeechSupport() {
+  return Boolean(getSpeechRecognitionCtor());
+}
+function shouldUseBrowserSpeech() {
+  return Boolean(backendSttInfo && backendSttInfo.available === false && hasBrowserSpeechSupport());
+}
 
 // Tooltip
 const tooltipEl = document.getElementById("floatingTooltip");
@@ -691,44 +704,59 @@ function hideVoiceAlerts(mode) {
 
 function syncVoiceSupportUI() {
   const secure = isSecureForMic();
-  const canRecord = hasMediaRecorderSupport();
-  const sttReady = !backendSttInfo || backendSttInfo.available !== false;
+  const backendReady = !backendSttInfo || backendSttInfo.available !== false;
+  const browserFallback = !backendReady && hasBrowserSpeechSupport();
+  const canRecord = backendReady ? hasMediaRecorderSupport() : browserFallback;
 
   if (backendSttInfo) {
-    voiceEngineNote.textContent = backendSttInfo.available
-      ? `Local engine: faster-whisper (${backendSttInfo.model_size}) — no Google cloud needed`
-      : "Local speech-to-text backend unavailable — manual text entry active";
+    if (backendSttInfo.available) {
+      voiceEngineNote.textContent = `Local engine: faster-whisper (${backendSttInfo.model_size}) — no Google cloud needed`;
+    } else if (browserFallback) {
+      voiceEngineNote.textContent = "Cloud mode: Browser Voice Recognition active (English & Hindi live mic)";
+    } else {
+      voiceEngineNote.textContent = "Voice transcription unavailable in this browser — type/paste text below";
+    }
   }
 
   voiceSecureBanner.classList.toggle("hidden", secure);
-  if (!canRecord) {
+  if (browserFallback) {
+    voiceUnsupportedBanner.classList.add("hidden");
+  } else if (!backendReady && !browserFallback) {
+    voiceUnsupportedText.innerHTML =
+      '<strong>Live voice transcription is unavailable in this browser on the cloud deployment.</strong> ' +
+      'Please open this site in <strong>Chrome or Edge</strong> for live microphone input, or type/paste text directly below.';
+    voiceUnsupportedBanner.classList.remove("hidden");
+  } else if (!hasMediaRecorderSupport()) {
     voiceUnsupportedText.innerHTML =
       '<strong>Live microphone recording (MediaRecorder) is unavailable in this browser.</strong> ' +
       'You can upload a WebM, WAV, or MP3 audio file or type/paste text directly below.';
-    voiceUnsupportedBanner.classList.remove("hidden");
-  } else if (!sttReady) {
-    voiceUnsupportedText.innerHTML =
-      '<strong>Backend speech-to-text engine is not installed yet.</strong> ' +
-      'Run <code>pip install faster-whisper</code> inside <code>backend/</code>, or type/paste text directly below.';
     voiceUnsupportedBanner.classList.remove("hidden");
   } else {
     voiceUnsupportedBanner.classList.add("hidden");
   }
 
-  const usable = secure && canRecord && sttReady;
+  const usable = secure && canRecord;
   voiceHeroMicBtn.disabled = !usable || isProcessingAudio;
   startRecordBtn.disabled = !usable || isRecording || isStartingSpeech || isProcessingAudio;
   stopRecordBtn.disabled = !isRecording || activeVoiceMode !== "studio";
   retryRecordBtn.disabled = !usable || isProcessingAudio;
-  voiceAudioFileInput.disabled = !sttReady || isRecording || isProcessingAudio;
+  voiceAudioFileInput.disabled = !backendReady || isRecording || isProcessingAudio;
+  const uploadLbl = document.getElementById("uploadAudioLabel");
+  if (uploadLbl) {
+    uploadLbl.title = backendReady
+      ? "Upload WebM, WAV, MP3, OGG, M4A, or FLAC"
+      : "Audio file upload requires local server STT — live microphone works in Chrome/Edge";
+    uploadLbl.classList.toggle("hidden", !backendReady);
+  }
 
   if (!secure) {
     setVoiceStatus("error", "Requires HTTPS or localhost");
     voiceFallbackBox.classList.remove("hidden");
-  } else if (!canRecord || !sttReady) {
-    setVoiceStatus("error", !canRecord ? "Recording unavailable" : "STT engine unavailable");
+  } else if (!canRecord) {
+    setVoiceStatus("error", "Use Chrome/Edge or type text");
     voiceFallbackBox.classList.remove("hidden");
   } else if (!isRecording && !isProcessingAudio) {
+    voiceFallbackBox.classList.add("hidden");
     setVoiceStatus("ready", "Ready to record");
   }
 }
@@ -888,6 +916,130 @@ async function uploadAndTranscribeAudio(blobOrFile, filename, mode) {
   }
 }
 
+function startBrowserSpeechRecognition(mode) {
+  const Ctor = getSpeechRecognitionCtor();
+  if (!Ctor) {
+    showVoiceError(mode, "Live voice recognition is unavailable in this browser. Please try Chrome or Edge, or type text below.");
+    return;
+  }
+
+  usingBrowserSpeech = true;
+  discardRecordingOnStop = false;
+  activeVoiceMode = mode;
+  browserFinalTranscript = "";
+
+  const rec = new Ctor();
+  const selLang = mode === "inline"
+    ? (selectedLanguage === "hindi" ? "hi-IN" : selectedLanguage === "english" ? "en-IN" : "en-IN")
+    : (voiceLangSelect.value === "auto" ? "en-IN" : voiceLangSelect.value);
+  rec.lang = selLang;
+  rec.continuous = true;
+  rec.interimResults = true;
+  rec.maxAlternatives = 1;
+  browserRecognition = rec;
+
+  rec.onstart = () => {
+    recordStartTime = Date.now();
+    if (mode === "studio") {
+      voiceTimerEl.textContent = "00:00";
+      voiceFallbackBox.classList.add("hidden");
+      voiceInterimText.textContent = `Listening (${selLang})... Speak clearly, then click Stop.`;
+      voiceInterimText.classList.remove("hidden");
+    } else {
+      inlineVoiceStatus.textContent = `🎙️ Listening (${selLang})... Speak clearly, then click 'Stop & Transcribe'.`;
+      inlineVoiceStatus.className = "alert alert-info";
+    }
+    setRecordingUI(true, mode);
+    clearRecordTimer();
+    recordTimerHandle = window.setInterval(() => {
+      const clock = formatDurationClock(Date.now() - recordStartTime);
+      if (mode === "studio") {
+        voiceTimerEl.textContent = clock;
+        setVoiceStatus("recording", `Listening (${clock})`);
+      } else {
+        inlineVoiceStatus.textContent = `🎙️ Listening (${clock})... Click 'Stop & Transcribe' when finished.`;
+      }
+    }, 500);
+  };
+
+  rec.onresult = (event) => {
+    let interim = "";
+    let finals = "";
+    for (let i = 0; i < event.results.length; i++) {
+      const chunk = event.results[i][0].transcript;
+      if (event.results[i].isFinal) finals += `${chunk} `;
+      else interim += chunk;
+    }
+    browserFinalTranscript = finals.trim();
+    const preview = `${browserFinalTranscript}${interim ? ` ${interim}` : ""}`.trim();
+    if (mode === "studio") {
+      voiceTranscript.value = preview;
+      updateWordCount(voiceTranscript, voiceWordCount, false);
+      voiceInterimText.textContent = preview || "Listening...";
+    } else if (preview) {
+      inlineVoiceStatus.textContent = `🎙️ ${preview}`;
+    }
+  };
+
+  rec.onerror = (event) => {
+    const code = (event && event.error) || "";
+    if (code === "no-speech" || code === "aborted") return;
+    if (code === "not-allowed" || code === "service-not-allowed") {
+      showVoiceError(mode, "Microphone permission denied. Allow Microphone access in your browser settings and try again.");
+    } else {
+      showVoiceError(mode, `Browser voice recognition error (${code || "unknown"}). Try Chrome/Edge or type text below.`);
+    }
+  };
+
+  rec.onend = () => {
+    const finishedMode = activeVoiceMode || mode;
+    const shouldDiscard = discardRecordingOnStop;
+    const finalTxt = (finishedMode === "studio" ? voiceTranscript.value : browserFinalTranscript).trim();
+    clearRecordTimer();
+    browserRecognition = null;
+    usingBrowserSpeech = false;
+    discardRecordingOnStop = false;
+    setRecordingUI(false, finishedMode);
+    activeVoiceMode = null;
+
+    if (shouldDiscard) {
+      if (finishedMode === "studio") {
+        setVoiceStatus("ready", "Ready to record");
+        voiceInterimText.classList.add("hidden");
+      }
+      return;
+    }
+    if (!finalTxt) {
+      if (finishedMode === "studio") {
+        setVoiceStatus("ready", "Ready to record");
+        voiceInterimText.classList.add("hidden");
+      }
+      return;
+    }
+    if (finishedMode === "inline") {
+      const existing = textInput.value.trim();
+      textInput.value = existing ? `${existing} ${finalTxt}` : finalTxt;
+      updateWordCount(textInput, wordCountEl, true);
+      showVoiceSuccess("inline", `Transcribed (${selLang}) — ready to analyze.`);
+    } else {
+      voiceTranscript.value = finalTxt;
+      updateWordCount(voiceTranscript, voiceWordCount, false);
+      voiceInterimText.classList.add("hidden");
+      showVoiceSuccess("studio", `Transcription complete (${selLang}) — running sentiment analysis...`);
+      if (analyzeVoiceBtn && !analyzeVoiceBtn.disabled) analyzeVoiceBtn.click();
+    }
+  };
+
+  try {
+    rec.start();
+  } catch (err) {
+    browserRecognition = null;
+    usingBrowserSpeech = false;
+    activeVoiceMode = null;
+    showVoiceError(mode, `Could not start voice recognition (${err.message || "error"}).`);
+  }
+}
+
 async function startAudioRecording(mode) {
   if (isStartingSpeech || isProcessingAudio) return;
   if (isRecording) {
@@ -900,12 +1052,16 @@ async function startAudioRecording(mode) {
     showVoiceError(mode, "Microphone access requires HTTPS or localhost (127.0.0.1). Please open http://127.0.0.1:5000.");
     return;
   }
+  if (shouldUseBrowserSpeech()) {
+    startBrowserSpeechRecognition(mode);
+    return;
+  }
   if (!hasMediaRecorderSupport()) {
     showVoiceError(mode, "Your browser does not support MediaRecorder audio capture. Upload a WebM/WAV/MP3 file or type text manually.");
     return;
   }
   if (backendSttInfo && backendSttInfo.available === false) {
-    showVoiceError(mode, "Local speech-to-text (faster-whisper) is not installed on the backend. Run pip install faster-whisper inside backend/.");
+    showVoiceError(mode, "Live voice transcription is unavailable in this browser on the cloud deployment. Please try Chrome or Edge, or type text below.");
     return;
   }
 
@@ -1030,6 +1186,10 @@ async function startAudioRecording(mode) {
 function stopAudioRecording(discard = false) {
   discardRecordingOnStop = Boolean(discard);
   clearRecordTimer();
+  if (usingBrowserSpeech && browserRecognition) {
+    try { browserRecognition.stop(); } catch { usingBrowserSpeech = false; browserRecognition = null; setRecordingUI(false, activeVoiceMode || "studio"); activeVoiceMode = null; }
+    return;
+  }
   if (mediaRecorder && mediaRecorder.state !== "inactive") {
     try { mediaRecorder.stop(); } catch { releaseMediaStream(); }
   } else {
