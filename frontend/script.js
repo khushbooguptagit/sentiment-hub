@@ -717,7 +717,9 @@ function syncVoiceSupportUI() {
   const canRecord = backendReady ? hasMediaRecorderSupport() : browserFallback;
 
   if (backendSttInfo) {
-    if (backendSttInfo.available) {
+    if (backendSttInfo.available && backendSttInfo.engine === "groq-whisper") {
+      voiceEngineNote.textContent = `Cloud engine: Groq Whisper (${backendSttInfo.model_size}) — works in Brave, Chrome, Firefox & Safari`;
+    } else if (backendSttInfo.available) {
       voiceEngineNote.textContent = `Local engine: faster-whisper (${backendSttInfo.model_size}) — no Google cloud needed`;
     } else if (browserFallback) {
       voiceEngineNote.textContent = "Cloud mode: Browser Voice Recognition active (English & Hindi live mic)";
@@ -853,16 +855,21 @@ async function uploadAndTranscribeAudio(blobOrFile, filename, mode) {
     ? (selectedLanguage === "hindi" ? "hi-IN" : selectedLanguage === "english" ? "en-IN" : "auto")
     : voiceLangSelect.value;
 
+  const isGroq = backendSttInfo && backendSttInfo.engine === "groq-whisper";
   if (mode === "studio") {
     setVoiceStatus("processing", "Processing audio...");
-    voiceInterimText.textContent = "Transcribing audio locally with faster-whisper and running sentiment analysis...";
+    voiceInterimText.textContent = isGroq
+      ? "Transcribing audio with Whisper cloud engine and running sentiment analysis..."
+      : "Transcribing audio locally with faster-whisper and running sentiment analysis...";
     voiceInterimText.classList.remove("hidden");
     startRecordBtn.disabled = true;
     stopRecordBtn.disabled = true;
     voiceHeroMicBtn.disabled = true;
     analyzeVoiceBtn.disabled = true;
   } else {
-    inlineVoiceStatus.textContent = "⏳ Processing audio locally with faster-whisper...";
+    inlineVoiceStatus.textContent = isGroq
+      ? "⏳ Processing audio with Whisper cloud engine..."
+      : "⏳ Processing audio locally with faster-whisper...";
     inlineVoiceStatus.className = "alert alert-info";
   }
 

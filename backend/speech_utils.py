@@ -17,10 +17,14 @@ Environment variables (all optional):
 
 from __future__ import annotations
 
+import json
 import os
 import re
 import tempfile
 import threading
+import urllib.error
+import urllib.request
+import uuid
 from pathlib import Path
 from typing import Any
 
@@ -79,12 +83,29 @@ def is_whisper_installed() -> bool:
         return False
 
 
+def get_groq_api_key() -> str:
+    return (os.getenv("GROQ_API_KEY") or "").strip()
+
+
 def get_stt_status() -> dict[str, Any]:
     cfg = get_whisper_config()
-    installed = is_whisper_installed()
+    groq_ready = bool(get_groq_api_key())
+    local_ready = is_whisper_installed()
+    if groq_ready:
+        return {
+            "engine": "groq-whisper",
+            "available": True,
+            "loaded": True,
+            "model_size": (os.getenv("GROQ_WHISPER_MODEL") or "whisper-large-v3-turbo").strip(),
+            "device": "cloud",
+            "compute_type": "api",
+            "supported_formats": sorted(ext.lstrip(".") for ext in ALLOWED_AUDIO_EXTENSIONS),
+            "max_audio_mb": MAX_AUDIO_BYTES // (1024 * 1024),
+            "error": None,
+        }
     return {
         "engine": "faster-whisper",
-        "available": installed,
+        "available": local_ready,
         "loaded": _model is not None,
         "model_size": cfg["model_size"],
         "device": cfg["device"],
@@ -92,6 +113,79 @@ def get_stt_status() -> dict[str, Any]:
         "supported_formats": sorted(ext.lstrip(".") for ext in ALLOWED_AUDIO_EXTENSIONS),
         "max_audio_mb": MAX_AUDIO_BYTES // (1024 * 1024),
         "error": _model_load_error,
+    }
+
+
+def _transcribe_with_groq(
+    raw_bytes: bytes,
+    ext: str,
+    whisper_lang: str | None,
+    mode_label: str,
+    api_key: str,
+) -> dict[str, Any]:
+    """Zero-dependency multipart POST to Groq's Whisper API (works on Vercel + Brave/Firefox/Chrome)."""
+    model_name = (os.getenv("GROQ_WHISPER_MODEL") or "whisper-large-v3-turbo").strip()
+    boundary = f"----SentimentAnalyzer{uuid.uuid4().hex}"
+    parts: list[bytes] = []
+
+    def add_field(name: str, val: str) -> None:
+        parts.append(f"--{boundary}\r\n".encode("utf-8"))
+        parts.append(f'Content-Disposition: form-data; name="{name}"\r\n\r\n{val}\r\n'.encode("utf-8"))
+
+    add_field("model", model_name)
+    add_field("response_format", "verbose_json")
+    if whisper_lang:
+        add_field("language", whisper_lang)
+
+    mime_map = {
+        ".webm": "audio/webm", ".wav": "audio/wav", ".mp3": "audio/mpeg",
+        ".ogg": "audio/ogg", ".m4a": "audio/mp4", ".mp4": "audio/mp4", ".flac": "audio/flac",
+    }
+    parts.append(f"--{boundary}\r\n".encode("utf-8"))
+    parts.append(
+        f'Content-Disposition: form-data; name="file"; filename="audio{ext}"\r\n'
+        f'Content-Type: {mime_map.get(ext, "application/octet-stream")}\r\n\r\n'.encode("utf-8")
+    )
+    parts.append(raw_bytes)
+    parts.append(f"\r\n--{boundary}--\r\n".encode("utf-8"))
+    body = b"".join(parts)
+
+    req = urllib.request.Request(
+        "https://api.groq.com/openai/v1/audio/transcriptions",
+        data=body,
+        method="POST",
+        headers={
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": f"multipart/form-data; boundary={boundary}",
+            "User-Agent": "SentimentAnalyzer/1.0",
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=45) as resp:
+            payload = json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        err_body = exc.read().decode("utf-8", errors="ignore")[:240]
+        raise SpeechTranscriptionError(
+            f"Cloud speech-to-text request failed (HTTP {exc.code}). {err_body or 'Check GROQ_API_KEY.'}"
+        ) from exc
+    except Exception as exc:
+        raise SpeechTranscriptionError(f"Cloud speech-to-text failed: {exc}") from exc
+
+    transcript = str(payload.get("text") or "").strip()
+    if not transcript:
+        raise SpeechTranscriptionError(
+            "No intelligible speech was detected in the recording. Please speak clearly and retry."
+        )
+    return {
+        "text": transcript,
+        "detected_language": str(payload.get("language") or whisper_lang or "unknown"),
+        "language_probability": 0.95,
+        "language_mode": mode_label,
+        "duration_seconds": round(float(payload.get("duration") or 0.0), 2),
+        "audio_format": ext.lstrip("."),
+        "segments_count": len(payload.get("segments") or []),
+        "engine": "groq-whisper",
+        "model_size": model_name,
     }
 
 
@@ -230,6 +324,12 @@ def transcribe_audio_bytes(
 
     ext = resolve_audio_extension(filename, mimetype)
     whisper_lang, mode_label = normalize_whisper_language(language_hint)
+
+    # Prefer Groq Whisper when configured (works seamlessly on Vercel + Brave/Firefox/Chrome/Safari)
+    groq_key = get_groq_api_key()
+    if groq_key:
+        return _transcribe_with_groq(raw_bytes, ext, whisper_lang, mode_label, groq_key)
+
     model = load_whisper_model()
     cfg = get_whisper_config()
 
