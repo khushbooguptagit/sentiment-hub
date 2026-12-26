@@ -1,4 +1,4 @@
-"""Flask backend API for the Multilingual AI Sentiment & Emotion Analysis Suite.
+"""Flask backend API for Sentiment Analyzer — Multilingual Insights.
 
 Supports:
 - English, Hindi (Devanagari / हिंदी), and Hinglish (Roman Hindi)
@@ -53,7 +53,10 @@ from flask_cors import CORS
 from scipy.sparse import csr_matrix, hstack
 from sklearn.pipeline import FeatureUnion
 
+from advanced_routes import create_advanced_blueprint
 from aspect_analyzer import extract_aspect_sentiments
+from sarcasm_detector import detect_sarcasm
+from storage import record_prediction_event
 from csv_utils import (
     CsvValidationError,
     build_csv_preview,
@@ -225,7 +228,7 @@ def ensure_artifacts_fresh() -> None:
 def load_artifacts() -> None:
     global model, offensive_model, vectorizer, emotion_model, emotion_vectorizer
     global metrics, load_error, word_feature_names, word_feature_count
-    global sentiment_word_coefs, loaded_mtimes, loaded_at
+    global sentiment_word_coefs, _word_vocab_set, loaded_mtimes, loaded_at
     try:
         if not MODEL_PATH.exists() or not VECTORIZER_PATH.exists():
             raise FileNotFoundError(
@@ -263,6 +266,7 @@ def load_artifacts() -> None:
         word_feature_names = w_names
         word_feature_count = w_count
         sentiment_word_coefs = w_coefs
+        _word_vocab_set = set(w_names)
         loaded_mtimes = new_mtimes
         loaded_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
         load_error = None
@@ -410,6 +414,30 @@ def analyze_single_text(
             language_hint,
         )
 
+    # Genuine ML-derived mixed-emotion nuance when contrasting aspect polarities appear
+    aspect_sents = {a.get("sentiment") for a in aspects}
+    mixed_emotions = bool("positive" in aspect_sents and "negative" in aspect_sents)
+    mixed_emotion_summary: str | None = None
+    if mixed_emotions:
+        parts = [
+            f"{a.get('emotion_emoji') or ''} {a.get('emotion_label') or a.get('emotion')} ({a.get('aspect')})".strip()
+            for a in aspects
+            if a.get("emotion")
+        ]
+        if parts:
+            mixed_emotion_summary = "Mixed: " + " · ".join(parts[:3])
+
+    sarcasm = detect_sarcasm(text, prediction, aspects) if include_aspects else None
+
+    # Estimate word-level OOV rate against loaded TF-IDF vocabulary for drift monitoring
+    oov_rate = 0.0
+    if word_feature_names:
+        toks = [t for t in cleaned.split() if len(t) >= 2 and not t.isdigit()]
+        if toks:
+            vocab_set = _word_vocab_set
+            oov_cnt = sum(1 for t in toks if t not in vocab_set)
+            oov_rate = round(oov_cnt / len(toks), 4)
+
     return {
         "text": text,
         "cleaned_text": cleaned,
@@ -424,6 +452,10 @@ def analyze_single_text(
         "language_label": lang_info["language_label"],
         "language_mode": lang_info["language_mode"],
         "is_mixed": lang_info["is_mixed"],
+        "language_supported": lang_info.get("language_supported", True),
+        "detected_script": lang_info.get("detected_script", "latin"),
+        "language_confidence": lang_info.get("language_confidence", 0.85),
+        "language_warning": lang_info.get("language_warning"),
         "offensive_status": offensive_status,
         "offensive_label": off_meta["label"],
         "is_offensive": off_meta["is_offensive"],
@@ -438,6 +470,10 @@ def analyze_single_text(
         "top_features": top_features,
         "top_feature_weights": top_feature_weights,
         "aspects": aspects,
+        "mixed_emotions": mixed_emotions,
+        "mixed_emotion_summary": mixed_emotion_summary,
+        "sarcasm": sarcasm,
+        "oov_rate": oov_rate,
         "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
 
@@ -482,13 +518,34 @@ def compute_word_cloud(
 
 @app.after_request
 def disable_api_and_asset_cache(response):
-    if request.path.startswith("/api/") or request.path in ("/", "/style.css", "/script.js"):
+    if (
+        request.path.startswith("/api/")
+        or request.path.startswith("/modules/")
+        or request.path in ("/", "/style.css", "/script.js")
+    ):
         response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
         response.headers["Pragma"] = "no-cache"
     return response
 
 
+_word_vocab_set: set[str] = set()
 load_artifacts()
+
+app.register_blueprint(
+    create_advanced_blueprint(
+        get_runtime=lambda: {
+            "model": model,
+            "vectorizer": vectorizer,
+            "load_error": load_error,
+        },
+        analyze_fn=analyze_single_text,
+    )
+)
+
+
+@app.route("/modules/<path:filename>")
+def frontend_modules(filename: str):
+    return send_from_directory(str(FRONTEND_DIR / "modules"), filename)
 
 
 @app.route("/")
@@ -504,6 +561,11 @@ def stylesheet():
 @app.route("/script.js")
 def javascript():
     return send_from_directory(str(FRONTEND_DIR), "script.js")
+
+
+@app.route("/ripple-logo.svg")
+def ripple_logo():
+    return send_from_directory(str(FRONTEND_DIR), "ripple-logo.svg", mimetype="image/svg+xml")
 
 
 @app.route("/api/health", methods=["GET"])
@@ -768,7 +830,22 @@ def predict():
         )
 
     try:
-        return jsonify(analyze_single_text(text, language_hint))
+        res = analyze_single_text(text, language_hint)
+        try:
+            sarc = res.get("sarcasm") or {}
+            record_prediction_event(
+                sentiment=res["sentiment"],
+                language=res["language"],
+                confidence=res["confidence"],
+                word_count=res["word_count"],
+                oov_rate=res.get("oov_rate", 0.0),
+                is_offensive=res["is_offensive"],
+                sarcasm_status=str(sarc.get("status") or "unlikely"),
+                source="single",
+            )
+        except Exception:
+            pass
+        return jsonify(res)
     except ValueError as ve:
         return jsonify({"error": str(ve)}), 400
     except Exception as exc:
@@ -880,6 +957,20 @@ def analyze_csv():
             res["confidence_score"] = res["confidence_percent"]
             res["original_row"] = row
             results.append(res)
+            try:
+                sarc = res.get("sarcasm") or {}
+                record_prediction_event(
+                    sentiment=res["sentiment"],
+                    language=res["language"],
+                    confidence=res["confidence"],
+                    word_count=res["word_count"],
+                    oov_rate=res.get("oov_rate", 0.0),
+                    is_offensive=res["is_offensive"],
+                    sarcasm_status=str(sarc.get("status") or "unlikely"),
+                    source="csv",
+                )
+            except Exception:
+                pass
             sent_counts[res["sentiment"]] += 1
             lang_counts[res["language"]] += 1
             emo_counts[res["emotion"]] += 1
@@ -1240,15 +1331,15 @@ def export_pdf_report():
     if not isinstance(items, list) or not items:
         return jsonify({"error": "No analysis records provided for PDF export."}), 400
 
-    title = str(payload.get("title") or "Sentiment AI — Analysis Report").strip()[:100]
-    source_label = str(payload.get("source_label") or "Sentiment AI Workspace").strip()[:80]
+    title = str(payload.get("title") or "Sentiment Analyzer — Analysis Report").strip()[:100]
+    source_label = str(payload.get("source_label") or "Sentiment Analyzer Workspace").strip()[:80]
     try:
         pdf_bytes = generate_sentiment_pdf(items, report_title=title, source_label=source_label)
         return Response(
             pdf_bytes,
             mimetype="application/pdf",
             headers={
-                "Content-Disposition": 'attachment; filename="sentiment_ai_report.pdf"'
+                "Content-Disposition": 'attachment; filename="sentiment_analyzer_report.pdf"'
             },
         )
     except Exception as exc:
@@ -1302,6 +1393,6 @@ def internal_error(error):
 
 
 if __name__ == "__main__":
-    print("Starting Multilingual AI Sentiment & Emotion Analysis server...")
+    print("Starting Sentiment Analyzer server...")
     print("Open http://127.0.0.1:5000 in your browser.")
     app.run(host="127.0.0.1", port=5000, debug=False)

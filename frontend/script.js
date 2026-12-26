@@ -1,8 +1,7 @@
-// AI Sentiment Analysis — Voice-Enabled Multilingual NLP Suite (Frontend)
+// Sentiment Analyzer — Voice-Enabled Multilingual NLP Suite (Frontend)
 
 const API_BASE = window.location.protocol === "file:" ? "http://127.0.0.1:5000" : "";
 const HISTORY_KEY = "sentiment_app_history_v3";
-const THEME_KEY = "sentiment_ai_theme_v2";
 const MAX_HISTORY_ITEMS = 200;
 const MAX_CHARS = 5000;
 
@@ -24,7 +23,8 @@ const EMOTION_META = {
   frustration: { label: "Frustrated", emoji: "😤" },
 };
 const EMOTION_ORDER = ["happy", "sad", "angry", "fear", "excited", "disgust", "surprise", "neutral"];
-const VALID_TABS = new Set(["home", "analyze", "voice", "how", "help", "about", "analytics", "csv", "history", "evaluation"]);
+const VALID_TABS = new Set(["home", "analyze", "voice", "how", "help", "about", "analytics", "csv", "history", "evaluation", "compare", "topics", "lab", "feedback", "drift"]);
+window.API_BASE = API_BASE;
 
 // App State
 let selectedLanguage = "auto";
@@ -61,22 +61,9 @@ function hideTooltip() {
   tooltipEl.classList.add("hidden");
 }
 
-// Theme (light-first SaaS default)
-const themeToggle = document.getElementById("themeToggle");
-const themeIconSvg = document.getElementById("themeIconSvg");
-function applyTheme(theme) {
-  document.documentElement.setAttribute("data-theme", theme);
-  const useEl = themeIconSvg && themeIconSvg.querySelector("use");
-  if (useEl) useEl.setAttribute("href", theme === "dark" ? "#ic-sun" : "#ic-moon");
-  localStorage.setItem(THEME_KEY, theme);
-}
-function initTheme() {
-  const saved = localStorage.getItem(THEME_KEY);
-  applyTheme(saved === "dark" ? "dark" : "light");
-}
-themeToggle.addEventListener("click", () => {
-  applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
-});
+// Light theme only (clears any legacy dark-mode preference)
+document.documentElement.removeAttribute("data-theme");
+try { localStorage.removeItem("sentiment_ai_theme_v2"); } catch {}
 
 // ==================== SIDEBAR NAVIGATION ====================
 const TAB_TITLES = {
@@ -87,6 +74,11 @@ const TAB_TITLES = {
   analytics: "Analytics",
   history: "History",
   evaluation: "Model Evaluation",
+  compare: "Compare Mode",
+  topics: "Topics & Trends",
+  lab: "Model Comparison Lab",
+  feedback: "Feedback Loop",
+  drift: "Drift Monitor",
   how: "How It Works",
   help: "Help & Guide",
   about: "About Project",
@@ -110,8 +102,11 @@ function openSidebar() {
   mobileMenuBtn.setAttribute("aria-expanded", "true");
 }
 
+const ADVANCED_TABS = new Set(["lab", "drift", "feedback", "evaluation", "how", "help", "about"]);
 function switchTab(tabName, updateHash = true) {
   const target = VALID_TABS.has(tabName) ? tabName : "home";
+  const advGroup = document.getElementById("advancedNavGroup");
+  if (advGroup && ADVANCED_TABS.has(target)) advGroup.open = true;
   primaryNav.querySelectorAll(".nav-link[data-tab]").forEach((btn) => {
     btn.classList.toggle("active", btn.getAttribute("data-tab") === target);
   });
@@ -127,6 +122,10 @@ function switchTab(tabName, updateHash = true) {
   if (target === "analytics") renderAnalyticsDashboard();
   if (target === "history") renderFullHistory();
   if (target === "evaluation" && modelMetrics) renderEvaluation(modelMetrics);
+  if (target === "evaluation" && typeof window.loadCalibrationReport === "function") window.loadCalibrationReport();
+  if (target === "lab" && typeof window.initModelLab === "function") window.initModelLab();
+  if (target === "feedback" && typeof window.loadFeedbackQueue === "function") window.loadFeedbackQueue();
+  if (target === "drift" && typeof window.loadDriftReport === "function") window.loadDriftReport();
   if (target === "voice") syncVoiceSupportUI();
 }
 
@@ -367,7 +366,10 @@ function renderResult(data) {
   document.getElementById("detectedLangPill").textContent = `🌐 ${data.language_label || "English"}${data.is_mixed ? " • Mixed" : ""}`;
 
   const emoPill = document.getElementById("emotionPill");
-  if (data.emotion) {
+  if (data.mixed_emotions && data.mixed_emotion_summary) {
+    emoPill.textContent = data.mixed_emotion_summary;
+    emoPill.classList.remove("hidden");
+  } else if (data.emotion) {
     const em = EMOTION_META[data.emotion] || { label: data.emotion, emoji: "🙂" };
     emoPill.textContent = `${data.emotion_emoji || em.emoji} ${data.emotion_label || em.label}${
       typeof data.emotion_confidence === "number" ? ` (${fmtPct(data.emotion_confidence)})` : ""
@@ -409,8 +411,9 @@ function renderResult(data) {
     if (aspects.length) {
       aspectsGrid.innerHTML = aspects.map((a) => {
         const safeClause = String(a.clause || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        const emoTag = a.emotion_label ? ` · ${a.emotion_emoji || ""} ${a.emotion_label}` : "";
         return `<div class="aspect-card ${a.sentiment}">
-          <div class="aspect-top"><span>${a.aspect}</span><span class="aspect-sent">${a.emoji || ""} ${a.label} (${Number(a.confidence_percent || (a.confidence * 100)).toFixed(0)}%)</span></div>
+          <div class="aspect-top"><span>${a.aspect}</span><span class="aspect-sent">${a.emoji || ""} ${a.label} (${Number(a.confidence_percent || (a.confidence * 100)).toFixed(0)}%)${emoTag}</span></div>
           <div class="aspect-clause">"${safeClause}"</div>
         </div>`;
       }).join("");
@@ -442,6 +445,7 @@ function renderResult(data) {
       emoBars.appendChild(item);
     });
   } else emoSection.classList.add("hidden");
+  if (typeof window.onSentimentResultRendered === "function") window.onSentimentResultRendered(data);
 
   document.getElementById("resultCard").classList.remove("hidden");
   requestAnimationFrame(() => {
@@ -1423,7 +1427,7 @@ async function downloadPdfReport(items, title, sourceLabel, triggerBtn) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "sentiment_ai_report.pdf";
+    a.download = "sentiment_analyzer_report.pdf";
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -1547,6 +1551,7 @@ async function renderAnalyticsDashboard() {
   })).sort((a, b) => b.value - a.value), total);
 
   renderTrendChart("analyticsTrendChart", items);
+  if (typeof window.renderEnhancedTimeline === "function") window.renderEnhancedTimeline(items);
   if (analyticsSource === "csv" && latestCsvData && latestCsvData.word_cloud) {
     renderWordCloud("analyticsWordCloud", latestCsvData.word_cloud);
     renderTopTerms(latestCsvData.word_cloud);
@@ -1675,6 +1680,7 @@ async function setCsvFile(file) {
   }
 
   selectedCsvFile = file;
+  window._activeCsvFile = file;
   selectedFileName.textContent = file.name;
   selectedFileSize.textContent = formatBytes(file.size);
   selectedFileBar.classList.remove("hidden");
@@ -1712,6 +1718,7 @@ async function setCsvFile(file) {
     renderCsvPreviewTable(preview, preview.suggested_column);
     csvPreviewCard.classList.remove("hidden");
     analyzeCsvBtn.disabled = false;
+    if (typeof window.inspectSelectedCsv === "function") window.inspectSelectedCsv();
   } catch (err) {
     showCsvError(err.message);
     selectedCsvFile = null;
@@ -1725,6 +1732,7 @@ csvColumnSelect.addEventListener("change", () => {
   if (currentPreviewData) {
     renderCsvPreviewTable(currentPreviewData, csvColumnSelect.value);
     csvColumnWarn.classList.add("hidden");
+    if (typeof window.inspectSelectedCsv === "function") window.inspectSelectedCsv();
   }
 });
 
@@ -1825,6 +1833,7 @@ analyzeCsvBtn.addEventListener("click", async () => {
     csvProgressLabel.textContent = `Done! Processed ${data.summary.total_analyzed} rows (skipped ${data.summary.skipped_rows}).`;
 
     latestCsvData = data;
+    window.getLatestCsvResults = () => (latestCsvData && latestCsvData.results) || [];
     const s = data.summary;
     document.getElementById("csvResultsWrap").classList.remove("hidden");
     document.getElementById("csvTotal").textContent = s.total_analyzed.toLocaleString();
@@ -1840,6 +1849,9 @@ analyzeCsvBtn.addEventListener("click", async () => {
     renderDonut("csvDonut", "csvDonutLegend", { positive: s.positive, neutral: s.neutral, negative: s.negative });
     renderWordCloud("csvWordCloud", data.word_cloud || []);
     renderCsvTable();
+    if (typeof window.runSpamCheck === "function" && data.results && data.results.length) {
+      window.runSpamCheck(data.results, "csvSpamPanel");
+    }
   } catch (err) {
     csvProgressWrap.classList.add("hidden");
     showCsvError(err.message);
@@ -1894,7 +1906,7 @@ document.getElementById("exportCsvBtn").addEventListener("click", () => {
       r.offensive_status,
     ];
   });
-  downloadCsv(`sentiment_results_${latestCsvData.filename || "batch.csv"}`, header, rows);
+  downloadCsv(`sentiment_analyzer_results_${latestCsvData.filename || "batch.csv"}`, header, rows);
 });
 
 // ==================== MULTI-FORMAT UPLOAD (CSV / TXT / PDF / DOCX) & FOLDER MODE ====================
@@ -2338,7 +2350,8 @@ analyzeMultiBtn.addEventListener("click", async () => {
     );
 
     latestMultiData = data;
-    latestCsvData = data; // Makes Analytics Dashboard "Latest File Batch" work automatically
+    latestCsvData = data;
+    window.getLatestCsvResults = () => (latestCsvData && latestCsvData.results) || []; // Makes Analytics Dashboard "Latest File Batch" work automatically
 
     // Server skipped warning banner
     const srvSkipBox = document.getElementById("multiServerSkippedBox");
@@ -2611,20 +2624,20 @@ const pdfAnBtn = document.getElementById("exportAnalyticsPdfBtn");
 if (pdfAnBtn) {
   pdfAnBtn.addEventListener("click", () => {
     const items = analyticsSource === "csv" && latestCsvData ? latestCsvData.results : loadHistory();
-    downloadPdfReport(items, "Sentiment AI — Analytics Report", analyticsSource === "csv" ? "Latest File Batch" : "Session History", pdfAnBtn);
+    downloadPdfReport(items, "Sentiment Analyzer — Analytics Report", analyticsSource === "csv" ? "Latest File Batch" : "Session History", pdfAnBtn);
   });
 }
 const pdfHiBtn = document.getElementById("exportHistoryPdfBtn");
 if (pdfHiBtn) {
   pdfHiBtn.addEventListener("click", () => {
-    downloadPdfReport(loadHistory(), "Sentiment AI — Analysis History Report", "Browser Session History", pdfHiBtn);
+    downloadPdfReport(loadHistory(), "Sentiment Analyzer — Analysis History Report", "Browser Session History", pdfHiBtn);
   });
 }
 const pdfCsvBtn = document.getElementById("exportCsvPdfBtn");
 if (pdfCsvBtn) {
   pdfCsvBtn.addEventListener("click", () => {
     if (latestCsvData && latestCsvData.results) {
-      downloadPdfReport(latestCsvData.results, "Sentiment AI — CSV Analysis Report", latestCsvData.filename || "CSV Batch", pdfCsvBtn);
+      downloadPdfReport(latestCsvData.results, "Sentiment Analyzer — CSV Analysis Report", latestCsvData.filename || "CSV Batch", pdfCsvBtn);
     }
   });
 }
@@ -2632,13 +2645,16 @@ const pdfMultiBtn = document.getElementById("exportMultiPdfBtn");
 if (pdfMultiBtn) {
   pdfMultiBtn.addEventListener("click", () => {
     if (latestMultiData && latestMultiData.results) {
-      downloadPdfReport(latestMultiData.results, "Sentiment AI — Multi-Format Batch Report", "Multiple Files / Folder", pdfMultiBtn);
+      downloadPdfReport(latestMultiData.results, "Sentiment Analyzer — Multi-Format Batch Report", "Multiple Files / Folder", pdfMultiBtn);
     }
   });
 }
 
+window.getHistoryItems = () => loadHistory();
+window.getLatestCsvResults = () => (latestCsvData && latestCsvData.results) || [];
+window.getAnalyticsItems = () => (analyticsSource === "csv" && latestCsvData ? latestCsvData.results : loadHistory());
+
 // ==================== INIT ====================
-initTheme();
 updateWordCount(textInput, wordCountEl, true);
 updateWordCount(voiceTranscript, voiceWordCount, false);
 document.getElementById("historyCountBadge").textContent = String(loadHistory().length);

@@ -3,14 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sentiment AI — Multilingual Intelligence Platform</title>
+  <meta name="color-scheme" content="light" />
+  <title>Sentiment Analyzer — Multilingual Insights</title>
+  <meta name="description" content="Sentiment Analyzer across English, Hindi, and Hinglish using text, live voice recordings, and documents." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='48' y2='48' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%230B1F3A'/%3E%3Cstop offset='.56' stop-color='%2312436B'/%3E%3Cstop offset='1' stop-color='%230E7478'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='48' height='48' rx='12' fill='url(%23g)'/%3E%3Cpath d='M16 11h16a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6H21.5l-7 5.8v-6A6 6 0 0 1 10 25v-8a6 6 0 0 1 6-6z' fill='rgba(255,255,255,.06)' stroke='%23F0F9FF' stroke-width='2' stroke-linejoin='round'/%3E%3Crect x='17' y='17.5' width='2.8' height='5.5' rx='1.4' fill='%237DD3FC'/%3E%3Crect x='22.6' y='15' width='2.8' height='8' rx='1.4' fill='%23F0F9FF'/%3E%3Crect x='28.2' y='16.5' width='2.8' height='6.5' rx='1.4' fill='%235EEAD4'/%3E%3Cpath d='M18 25.5q6 3.1 12 0' fill='none' stroke='%235EEAD4' stroke-width='1.9' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="style.css?v=12" />
+  <link rel="stylesheet" href="style.css?v=21" />
 </head>
 <body>
   <a href="#mainContent" class="skip-link">Skip to main content</a>
@@ -19,7 +22,7 @@
   <!-- Inline Lucide SVG Sprite (crisp vector icons, 100% offline-ready) -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
-      <symbol id="ic-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></symbol>
+      <symbol id="ic-brand" viewBox="0 0 24 24"><path d="M7.5 4h9A3.5 3.5 0 0 1 20 7.5v6a3.5 3.5 0 0 1-3.5 3.5H11l-4 3.2V17A3.5 3.5 0 0 1 4 13.5v-6A3.5 3.5 0 0 1 7.5 4z"/><path d="M9 11V9M12 11V7.5M15 11V8.5"/><path d="M8.8 13.4c1.8 1.3 4.6 1.3 6.4 0"/></symbol>
       <symbol id="ic-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
       <symbol id="ic-text" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></symbol>
       <symbol id="ic-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></symbol>
@@ -32,8 +35,6 @@
       <symbol id="ic-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
       <symbol id="ic-menu" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></symbol>
       <symbol id="ic-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
-      <symbol id="ic-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
-      <symbol id="ic-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></symbol>
       <symbol id="ic-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></symbol>
       <symbol id="ic-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
       <symbol id="ic-folder" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></symbol>
@@ -48,6 +49,10 @@
       <symbol id="ic-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
       <symbol id="ic-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
       <symbol id="ic-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+      <symbol id="ic-scale" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-2.5 6h5L5 7z"/><path d="M19 7l-2.5 6h5L19 7z"/><path d="M8 21h8"/></symbol>
+      <symbol id="ic-layers" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol>
+      <symbol id="ic-message-edit" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h10"/><path d="M18 2l4 4-7 7H11V9l7-7z"/></symbol>
+      <symbol id="ic-pulse" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></symbol>
     </defs>
   </svg>
 
@@ -56,21 +61,36 @@
 
     <!-- ==================== MODERN SAAS SIDEBAR ==================== -->
     <aside class="sidebar" id="sidebar" aria-label="Application navigation">
-      <button type="button" class="sidebar-brand" data-goto="home" aria-label="Sentiment AI Home">
-        <span class="brand-logo" aria-hidden="true">
-          <svg class="lucide lucide-lg"><use href="#ic-sparkles"/></svg>
-        </span>
-        <span class="brand-copy">
-          <span class="brand-name">Sentiment AI</span>
-          <span class="brand-sub">EN • हिंदी • Hinglish</span>
-        </span>
-        <span class="sidebar-close-btn" id="sidebarCloseBtn" role="button" tabindex="0" aria-label="Close menu">
+      <div class="sidebar-brand-row">
+        <button type="button" class="sidebar-brand" data-goto="home" aria-label="Sentiment Analyzer Home">
+          <span class="brand-logo" aria-hidden="true">
+            <svg class="brand-mark" viewBox="0 0 48 48" width="38" height="38" fill="none">
+              <path
+                d="M 16 11 H 32 A 6 6 0 0 1 38 17 V 25 A 6 6 0 0 1 32 31 H 21.5 L 14.5 36.8 V 30.8 A 6 6 0 0 1 10 25 V 17 A 6 6 0 0 1 16 11 Z"
+                fill="rgba(255,255,255,0.06)"
+                stroke="#f0f9ff"
+                stroke-width="2.1"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              />
+              <rect x="17" y="17.5" width="2.8" height="5.5" rx="1.4" fill="#7dd3fc"/>
+              <rect x="22.6" y="15" width="2.8" height="8" rx="1.4" fill="#f0f9ff"/>
+              <rect x="28.2" y="16.5" width="2.8" height="6.5" rx="1.4" fill="#5eead4"/>
+              <path d="M 18 25.5 Q 24 28.6 30 25.5" stroke="#5eead4" stroke-width="1.9" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <span class="brand-name">Sentiment Analyzer</span>
+            <span class="brand-sub">EN • हिंदी • Hinglish</span>
+          </span>
+        </button>
+        <button type="button" class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Close menu">
           <svg class="lucide lucide-sm"><use href="#ic-x"/></svg>
-        </span>
-      </button>
+        </button>
+      </div>
 
       <nav class="sidebar-nav" id="primaryNav" aria-label="Primary navigation">
-        <span class="nav-section-label">Workspace</span>
+        <span class="nav-section-label">Core Features</span>
         <button type="button" class="nav-link active" data-tab="home">
           <svg class="lucide"><use href="#ic-dashboard"/></svg>
           <span>Dashboard</span>
@@ -87,6 +107,14 @@
           <svg class="lucide"><use href="#ic-file"/></svg>
           <span>CSV Analyzer</span>
         </button>
+        <button type="button" class="nav-link" data-tab="compare">
+          <svg class="lucide"><use href="#ic-scale"/></svg>
+          <span>Compare</span>
+        </button>
+        <button type="button" class="nav-link" data-tab="topics">
+          <svg class="lucide"><use href="#ic-layers"/></svg>
+          <span>Topics</span>
+        </button>
         <button type="button" class="nav-link" data-tab="analytics">
           <svg class="lucide"><use href="#ic-chart"/></svg>
           <span>Analytics</span>
@@ -97,23 +125,43 @@
           <span class="tab-count" id="historyCountBadge">0</span>
         </button>
 
-        <span class="nav-section-label">Insights &amp; Docs</span>
-        <button type="button" class="nav-link" data-tab="evaluation">
-          <svg class="lucide"><use href="#ic-flask"/></svg>
-          <span>Model Evaluation</span>
-        </button>
-        <button type="button" class="nav-link" data-tab="how">
-          <svg class="lucide"><use href="#ic-cpu"/></svg>
-          <span>How It Works</span>
-        </button>
-        <button type="button" class="nav-link" data-tab="help">
-          <svg class="lucide"><use href="#ic-help"/></svg>
-          <span>Help &amp; Guide</span>
-        </button>
-        <button type="button" class="nav-link" data-tab="about">
-          <svg class="lucide"><use href="#ic-info"/></svg>
-          <span>About Project</span>
-        </button>
+        <details class="nav-group-details" id="advancedNavGroup">
+          <summary class="nav-group-summary">
+            <span>Advanced / ML Ops</span>
+            <svg class="nav-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="nav-group-items">
+            <button type="button" class="nav-link" data-tab="lab">
+              <svg class="lucide"><use href="#ic-flask"/></svg>
+              <span>Model Lab</span>
+            </button>
+            <button type="button" class="nav-link" data-tab="drift">
+              <svg class="lucide"><use href="#ic-pulse"/></svg>
+              <span>Drift Monitor</span>
+            </button>
+            <button type="button" class="nav-link" data-tab="feedback">
+              <svg class="lucide"><use href="#ic-message-edit"/></svg>
+              <span>Feedback Loop</span>
+              <span class="tab-count" id="feedbackCountBadge">0</span>
+            </button>
+            <button type="button" class="nav-link" data-tab="evaluation">
+              <svg class="lucide"><use href="#ic-chart"/></svg>
+              <span>Model Evaluation</span>
+            </button>
+            <button type="button" class="nav-link" data-tab="how">
+              <svg class="lucide"><use href="#ic-cpu"/></svg>
+              <span>How It Works</span>
+            </button>
+            <button type="button" class="nav-link" data-tab="help">
+              <svg class="lucide"><use href="#ic-help"/></svg>
+              <span>Help &amp; Guide</span>
+            </button>
+            <button type="button" class="nav-link" data-tab="about">
+              <svg class="lucide"><use href="#ic-info"/></svg>
+              <span>About Project</span>
+            </button>
+          </div>
+        </details>
       </nav>
 
       <div class="sidebar-footer">
@@ -143,7 +191,7 @@
             <svg class="lucide"><use href="#ic-menu"/></svg>
           </button>
           <div class="topbar-crumb">
-            <span class="topbar-eyebrow">Sentiment AI Workspace</span>
+            <span class="topbar-eyebrow">Sentiment Analyzer</span>
             <span class="topbar-title" id="topbarTitle">Dashboard</span>
           </div>
         </div>
@@ -153,15 +201,6 @@
             <span class="status-dot" id="apiStatusDot" aria-hidden="true"></span>
             <span id="apiStatusText" class="status-label">Connecting...</span>
           </span>
-          <button
-            type="button"
-            class="icon-btn"
-            id="themeToggle"
-            aria-label="Toggle light or dark theme"
-            title="Toggle theme"
-          >
-            <svg class="lucide" id="themeIconSvg"><use href="#ic-moon"/></svg>
-          </button>
         </div>
       </header>
 
@@ -169,15 +208,29 @@
         <!-- ==================== 1. DASHBOARD (#home) ==================== -->
         <section class="tab-panel active" id="panel-home" aria-label="Dashboard">
           <div class="dash-welcome">
+            <div class="dash-brand-decor" aria-hidden="true">
+              <svg viewBox="0 0 280 240" fill="none">
+                <path
+                  d="M 86 38 H 214 A 34 34 0 0 1 248 72 V 134 A 34 34 0 0 1 214 168 H 128 L 76 208 V 166 A 34 34 0 0 1 52 134 V 72 A 34 34 0 0 1 86 38 Z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+                <rect x="108" y="84" width="16" height="40" rx="8" stroke="currentColor" stroke-width="1.8"/>
+                <rect x="142" y="66" width="16" height="58" rx="8" stroke="currentColor" stroke-width="1.8"/>
+                <rect x="176" y="76" width="16" height="48" rx="8" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M 110 140 Q 150 158 190 140" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
             <div class="dash-welcome-copy">
               <span class="dash-badge">
-                <svg class="lucide lucide-sm"><use href="#ic-sparkles"/></svg>
-                Local Multilingual NLP • No External API
+                <svg class="lucide lucide-sm"><use href="#ic-brand"/></svg>
+                Local Multilingual NLP • EN • हिंदी • Hinglish
               </span>
-              <h1 class="dash-title">Welcome to <span class="dash-title-grad">Sentiment AI</span></h1>
+              <h1 class="dash-title">Welcome to <span class="dash-title-grad">Sentiment Analyzer</span></h1>
               <p class="dash-desc">
-                Analyze emotions, polarity, and safety across <strong>English</strong>, <strong>Hindi (हिंदी)</strong>, and
-                <strong>Hinglish</strong> using text, live voice recordings, or multi-format documents — all running privately on your Flask ML server.
+                Understand emotions, sentiment polarity, and safety across <strong>English</strong>, <strong>Hindi (हिंदी)</strong>, and
+                <strong>Hinglish</strong> from text, live voice recordings, or multi-format documents — privately on your local Flask ML server.
               </p>
             </div>
             <div class="dash-actions">
@@ -233,7 +286,7 @@
             <button type="button" class="card quick-card" data-goto="analyze">
               <span class="quick-icon"><svg class="lucide lucide-lg"><use href="#ic-text"/></svg></span>
               <h3>Text Analyzer</h3>
-              <p>Inspect reviews, comments, or feedback with confidence %, 6-class emotion, and word-level explanations.</p>
+              <p>Inspect reviews, comments, or feedback with confidence %, 8-class emotion, sarcasm check, LIME XAI, and aspect breakdown.</p>
               <span class="quick-link">Open Analyzer <svg class="lucide lucide-sm"><use href="#ic-arrow-right"/></svg></span>
             </button>
             <button type="button" class="card quick-card" data-goto="voice">
@@ -416,6 +469,7 @@
                     <div class="result-headline-row">
                       <h2 class="result-label" id="resultLabel">Positive</h2>
                       <span class="confidence-pill" id="confidencePill">90.0% confidence</span>
+                      <button type="button" class="headline-sarcasm-pill hidden" id="headlineSarcasmPill" title="Jump to sarcasm evidence below">⚠️ Possible Sarcasm</button>
                       <span class="result-timestamp" id="resultTimestamp"></span>
                     </div>
                     <p class="result-excerpt" id="resultExcerpt"></p>
@@ -458,7 +512,50 @@
                   </div>
                 </div>
 
+                <!-- Unsupported Language Detection Warning -->
+                <div class="alert alert-warning hidden" id="langWarningBanner" role="status" style="margin-bottom:12px;"></div>
+
+                <!-- Sarcasm Detection Panel (never auto-overrides ML prediction) -->
+                <div class="sarcasm-panel hidden" id="sarcasmPanel"></div>
+
+                <!-- LIME Local Surrogate Explanation (on-demand) -->
+                <div id="limeOutput" class="xai-panel hidden"></div>
+
+                <!-- Human Feedback Inline Form -->
+                <div id="inlineFeedbackForm" class="feedback-inline hidden">
+                  <div class="feedback-inline-row">
+                    <label class="field-inline">
+                      <span>Correct Sentiment</span>
+                      <select id="feedbackCorrectedSelect" class="select-input">
+                        <option value="positive">Positive</option>
+                        <option value="neutral">Neutral</option>
+                        <option value="negative">Negative</option>
+                      </select>
+                    </label>
+                    <label class="field-inline">
+                      <span>Correct Emotion (optional)</span>
+                      <select id="feedbackCorrectedEmotionSelect" class="select-input">
+                        <option value="">No change / unsure</option>
+                        <option value="happy">Happy</option>
+                        <option value="sad">Sad</option>
+                        <option value="angry">Angry</option>
+                        <option value="fear">Fear</option>
+                        <option value="excited">Excited</option>
+                        <option value="disgust">Disgust</option>
+                        <option value="surprise">Surprise</option>
+                        <option value="neutral">Neutral</option>
+                      </select>
+                    </label>
+                    <input type="text" id="feedbackNotesInput" class="search-input" placeholder="Optional explanation (e.g., sarcasm, Hinglish slang)..." style="flex:1;min-width:180px;" />
+                    <button type="button" class="btn btn-primary btn-sm" id="submitFeedbackBtn">Submit for Review</button>
+                  </div>
+                  <p class="panel-subtitle-sm" style="margin:6px 0 0;">Stored in local SQLite for human review — production model is never automatically retrained.</p>
+                </div>
+                <div class="alert hidden" id="inlineFeedbackMsg" style="margin-top:10px;"></div>
+
                 <div class="result-footer-actions">
+                  <button type="button" class="btn btn-primary btn-sm" id="runLimeBtn">Explain with LIME</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="reportWrongBtn">Report Wrong Prediction</button>
                   <button type="button" class="btn btn-secondary btn-sm" id="analyzeAnotherBtn">Analyze Another</button>
                   <button type="button" class="btn btn-secondary btn-sm" data-goto="analytics">Open Analytics</button>
                 </div>
@@ -760,11 +857,13 @@
                       <option value="hinglish">Hinglish</option>
                     </select>
                   </label>
+                  <button type="button" class="btn btn-secondary btn-sm" id="inspectCsvQualityBtn">Inspect Data Quality</button>
                   <button type="button" class="btn btn-primary" id="analyzeCsvBtn" disabled>
                     <span class="btn-spinner hidden" id="csvSpinner" aria-hidden="true"></span>
                     <span id="analyzeCsvText">Analyze CSV</span>
                   </button>
                 </div>
+                <div id="csvQualityPanel" class="quality-panel hidden" style="margin-top:14px;"></div>
                 <div class="progress-wrap hidden" id="csvProgressWrap" aria-live="polite">
                   <div class="progress-track"><div class="progress-bar" id="csvProgressBar"></div></div>
                   <span class="progress-label" id="csvProgressLabel">Uploading &amp; analyzing...</span>
@@ -906,6 +1005,7 @@
                     <option value="offensive">Offensive Only</option>
                   </select>
                 </div>
+                <button type="button" class="btn btn-secondary btn-sm" id="runCsvSpamBtn">Spam Check</button>
                 <button type="button" class="btn btn-secondary btn-sm" id="exportCsvBtn">
                   <svg class="lucide lucide-sm"><use href="#ic-download"/></svg>
                   Export Results CSV
@@ -915,6 +1015,7 @@
                   PDF Report
                 </button>
               </div>
+              <div id="csvSpamPanel" class="card spam-panel hidden" style="margin-bottom:14px;"></div>
               <div class="table-scroll">
                 <table class="data-table">
                   <thead><tr><th>#</th><th>Text</th><th>Lang</th><th>Sentiment</th><th>Conf.</th><th>Emotion</th><th>Safety</th></tr></thead>
@@ -1028,14 +1129,24 @@
             </div>
 
             <div class="card chart-card" style="margin-bottom:18px;">
-              <div class="card-header-row">
+              <div class="card-header-row" style="flex-wrap:wrap;gap:10px;">
                 <div>
-                  <h3 class="card-heading">Sentiment Trends Over Time</h3>
-                  <p class="panel-subtitle-sm" style="margin:2px 0 0;">Computed from real timestamps across your analyzed records.</p>
+                  <h3 class="card-heading">Sentiment Timeline</h3>
+                  <p class="panel-subtitle-sm" id="timelineDeltaSummary" style="margin:2px 0 0;">Filter by granularity and date range across real timestamps.</p>
                 </div>
-                <div class="wc-legend"><span class="wc-dot pos">Positive</span><span class="wc-dot neu">Neutral</span><span class="wc-dot neg">Negative</span></div>
+                <div class="toolbar-actions" style="flex-wrap:wrap;align-items:center;">
+                  <div class="source-switch" id="timelineGranularity">
+                    <button type="button" class="lang-pill active" data-gran="daily">Daily</button>
+                    <button type="button" class="lang-pill" data-gran="weekly">Weekly</button>
+                    <button type="button" class="lang-pill" data-gran="monthly">Monthly</button>
+                  </div>
+                  <input type="date" id="timelineDateFrom" class="select-input" aria-label="From date" />
+                  <input type="date" id="timelineDateTo" class="select-input" aria-label="To date" />
+                  <button type="button" class="btn btn-secondary btn-sm" id="timelineClearDates">Reset</button>
+                </div>
               </div>
-              <div id="analyticsTrendChart" class="vbar-chart"></div>
+              <div id="enhancedTimelineChart" class="vbar-chart"></div>
+              <div id="analyticsTrendChart" class="hidden"></div>
             </div>
 
             <div class="charts-grid">
@@ -1164,6 +1275,257 @@
               </div>
             </div>
           </div>
+
+          <!-- Confidence Calibration Diagnostics -->
+          <div class="card" style="margin-top:18px;">
+            <div class="card-header-row">
+              <div>
+                <h3 class="card-heading">Confidence Calibration &amp; Reliability Curve</h3>
+                <p class="panel-subtitle-sm" id="calibrationStatus" style="margin:2px 0 0;">Compares Uncalibrated Linear SVM vs. Platt Scaling vs. Isotonic Regression.</p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="refreshCalibrationBtn">Recalculate</button>
+            </div>
+            <div class="alert alert-info" style="margin:10px 0 14px;">
+              <span>ℹ️</span><span id="calibrationGuidance">Prediction confidence is distinct from overall model accuracy. Click Recalculate or open this tab to compute real reliability curves.</span>
+            </div>
+            <div class="charts-grid">
+              <div id="calibrationCurveWrap"></div>
+              <div class="table-scroll">
+                <table class="data-table compact-table">
+                  <thead><tr><th>Calibration Method</th><th>Accuracy</th><th title="Brier Score: lower is better (0.00 = perfect probability accuracy)">Brier ↓</th><th title="Log Loss: lower is better (penalizes overconfident wrong guesses)">Log Loss ↓</th><th title="Expected Calibration Error: lower is better (< 5–6% is well-calibrated)">ECE ↓</th></tr></thead>
+                  <tbody id="calibrationTableBody"></tbody>
+                </table>
+                <p class="metric-hint">Plain-English guide: <strong>Brier</strong>, <strong>Log Loss</strong>, and <strong>ECE</strong> all mean <em>lower is better</em> (closer to 0 means confidence % matches real accuracy more honestly).</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== COMPARE MODE (#compare) ==================== -->
+        <section class="tab-panel" id="panel-compare" aria-label="Sentiment Comparison Mode">
+          <div class="section-toolbar">
+            <div>
+              <h2 class="panel-title">Sentiment Comparison Mode</h2>
+              <p class="panel-subtitle">Compare two texts, two product review lists, or two CSV datasets side-by-side.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="upload-mode-tabs" id="compareModeTabs" role="tablist">
+              <button type="button" class="upload-mode-tab active" data-cmp-mode="text">Text vs Text</button>
+              <button type="button" class="upload-mode-tab" data-cmp-mode="reviews">Product Reviews A vs B</button>
+              <button type="button" class="upload-mode-tab" data-cmp-mode="csv">CSV A vs CSV B</button>
+            </div>
+            <div id="cmpTextPane" class="charts-grid" style="margin-top:14px;">
+              <div>
+                <input type="text" id="cmpLabelA" class="search-input" placeholder="Label A (e.g., Product A)" style="width:100%;margin-bottom:8px;" />
+                <textarea id="cmpTextA" class="text-input" rows="5" placeholder="Enter text or review A..."></textarea>
+              </div>
+              <div>
+                <input type="text" id="cmpLabelB" class="search-input" placeholder="Label B (e.g., Product B)" style="width:100%;margin-bottom:8px;" />
+                <textarea id="cmpTextB" class="text-input" rows="5" placeholder="Enter text or review B..."></textarea>
+              </div>
+            </div>
+            <div id="cmpCsvPane" class="charts-grid hidden" style="margin-top:14px;">
+              <div class="card info-card">
+                <label class="card-label" for="cmpFileA">CSV Dataset A</label>
+                <input type="file" id="cmpFileA" accept=".csv,text/csv" style="margin-top:8px;" />
+              </div>
+              <div class="card info-card">
+                <label class="card-label" for="cmpFileB">CSV Dataset B</label>
+                <input type="file" id="cmpFileB" accept=".csv,text/csv" style="margin-top:8px;" />
+              </div>
+            </div>
+            <div class="alert alert-error hidden" id="compareErrorAlert" style="margin-top:12px;"></div>
+            <div class="action-row" style="margin-top:14px;">
+              <select id="compareLangSelect" class="select-input">
+                <option value="auto">Auto Detect</option>
+                <option value="english">English</option>
+                <option value="hindi">हिंदी Hindi</option>
+                <option value="hinglish">Hinglish</option>
+              </select>
+              <button type="button" class="btn btn-primary" id="runCompareBtn">Compare Sentiments</button>
+            </div>
+          </div>
+          <div id="compareResultsWrap" class="hidden"></div>
+        </section>
+
+        <!-- ==================== TOPICS & TRENDS (#topics) ==================== -->
+        <section class="tab-panel" id="panel-topics" aria-label="Topic and Trend Discovery">
+          <div class="section-toolbar">
+            <div>
+              <h2 class="panel-title">Topics &amp; Trend Discovery</h2>
+              <p class="panel-subtitle">Discover recurring discussion themes, top praise vs. complaints, and emerging trends using TF-IDF + NMF.</p>
+            </div>
+            <div class="toolbar-actions">
+              <select id="topicsSourceSelect" class="select-input">
+                <option value="history">Session History</option>
+                <option value="csv">Latest CSV Batch</option>
+              </select>
+              <select id="topicsCountSelect" class="select-input">
+                <option value="">Auto Topics</option>
+                <option value="3">3 Topics</option>
+                <option value="4">4 Topics</option>
+                <option value="5">5 Topics</option>
+                <option value="6">6 Topics</option>
+              </select>
+              <button type="button" class="btn btn-primary btn-sm" id="runTopicsBtn">Discover Topics</button>
+            </div>
+          </div>
+          <div id="topicsOutput" class="card"><p class="empty-state">Click <strong>Discover Topics</strong> to cluster your analyzed history or latest CSV batch.</p></div>
+        </section>
+
+        <!-- ==================== MODEL COMPARISON LAB (#lab) ==================== -->
+        <section class="tab-panel" id="panel-lab" aria-label="Model Comparison Lab">
+          <div class="section-toolbar">
+            <div>
+              <h2 class="panel-title">Model Comparison Lab</h2>
+              <p class="panel-subtitle">Run fair live experiments across algorithms using the exact same dataset, CV split, and unseen test set.</p>
+            </div>
+          </div>
+          <div class="card">
+            <div id="labModelCheckboxes" class="lab-model-grid"></div>
+            <div class="csv-controls" style="margin-top:14px;">
+              <label class="field-inline"><span>Experiment Name</span><input type="text" id="labRunNameInput" class="search-input" value="Fair Benchmark Run" /></label>
+              <label class="field-inline">
+                <span>Features</span>
+                <select id="labFeatureSelect" class="select-input">
+                  <option value="hybrid">Hybrid Word(1–3) + Char(2–5)</option>
+                  <option value="word">Word TF-IDF (1–2)</option>
+                </select>
+              </label>
+              <label class="field-inline">
+                <span>CV Folds</span>
+                <select id="labCvSelect" class="select-input">
+                  <option value="3">3-Fold Stratified</option>
+                  <option value="5" selected>5-Fold Stratified</option>
+                </select>
+              </label>
+              <button type="button" class="btn btn-primary" id="runLabBtn">Run Fair Comparison</button>
+            </div>
+            <div class="alert alert-error hidden" id="labErrorAlert" style="margin-top:12px;"></div>
+          </div>
+          <div id="labResultsWrap" class="hidden" style="margin-top:16px;"></div>
+          <div class="card" style="margin-top:18px;">
+            <h3 class="card-heading">Saved Experiment Runs</h3>
+            <div id="labSavedRunsList" class="history-full-list" style="margin-top:10px;"></div>
+          </div>
+        </section>
+
+        <!-- ==================== HUMAN FEEDBACK LOOP (#feedback) ==================== -->
+        <section class="tab-panel" id="panel-feedback" aria-label="Human Feedback Loop">
+          <div class="section-toolbar">
+            <div>
+              <h2 class="panel-title">Human Feedback Loop</h2>
+              <p class="panel-subtitle">Review user-submitted label corrections stored in local SQLite. Only <strong>Approved</strong> records are exported — <em>Needs Further Review</em> items are never used for retraining.</p>
+            </div>
+            <div class="toolbar-actions" style="flex-wrap:wrap;align-items:center;">
+              <div id="adminAuthStatusBar" class="admin-auth-bar"></div>
+              <button type="button" class="btn btn-primary btn-sm" id="exportApprovedFeedbackBtn">
+                <svg class="lucide lucide-sm"><use href="#ic-download"/></svg>
+                Export Approved CSV
+              </button>
+            </div>
+          </div>
+
+          <div class="alert alert-info hidden" id="feedbackActionAlert" style="margin-bottom:14px;"></div>
+          <div id="feedbackCountsRow" class="feedback-kpi-grid"></div>
+
+          <!-- Separate Filterable Needs Further Review Section -->
+          <div class="card nfr-section hidden" id="needsReviewSection" style="margin-bottom:18px;">
+            <div class="card-header-row" style="margin-bottom:10px;">
+              <div>
+                <h3 class="card-heading">Needs Further Review <span class="spam-pill st-needs_further_review" id="nfrSectionBadge">0</span></h3>
+                <p class="panel-subtitle-sm" style="margin:2px 0 0;">Held for deeper human evaluation — excluded from training/retraining exports until approved.</p>
+              </div>
+            </div>
+            <div id="needsReviewList" class="history-full-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header-row" style="margin-bottom:12px;flex-wrap:wrap;gap:10px;">
+              <h3 class="card-heading">All Feedback Queue</h3>
+              <div class="source-switch" id="feedbackFilterBar">
+                <button type="button" class="lang-pill active" data-fb-filter="all">All</button>
+                <button type="button" class="lang-pill" data-fb-filter="pending">Pending</button>
+                <button type="button" class="lang-pill" data-fb-filter="needs_further_review">Needs Further Review</button>
+                <button type="button" class="lang-pill" data-fb-filter="approved">Approved</button>
+                <button type="button" class="lang-pill" data-fb-filter="rejected">Rejected</button>
+              </div>
+            </div>
+            <div id="feedbackQueueList" class="history-full-list"></div>
+          </div>
+        </section>
+
+        <!-- Admin Auth Modal -->
+        <div class="modal-overlay hidden" id="adminLoginModal" role="dialog" aria-modal="true" aria-labelledby="adminLoginTitle">
+          <div class="modal-card">
+            <div class="card-header-row">
+              <h3 class="card-heading" id="adminLoginTitle">Admin Authorization</h3>
+              <button type="button" class="icon-btn" data-close-modal="adminLoginModal" aria-label="Close"><svg class="lucide lucide-sm"><use href="#ic-x"/></svg></button>
+            </div>
+            <p class="panel-subtitle-sm" style="margin:4px 0 12px;">Enter your admin name (recorded in audit history) and local admin token (<code>FEEDBACK_ADMIN_TOKEN</code> or <code>backend/.admin_token</code>).</p>
+            <label class="modal-field"><span>Admin Name</span><input type="text" id="adminNameInput" class="search-input" placeholder="e.g., Khushboo (Admin)" maxlength="48" /></label>
+            <label class="modal-field" style="margin-top:10px;"><span>Admin Token</span><input type="password" id="adminTokenInput" class="search-input" placeholder="Paste admin token..." /></label>
+            <div class="alert alert-error hidden" id="adminLoginError" style="margin-top:10px;"></div>
+            <div class="modal-actions">
+              <button type="button" class="btn btn-secondary btn-sm" data-close-modal="adminLoginModal">Cancel</button>
+              <button type="button" class="btn btn-primary btn-sm" id="adminLoginSubmitBtn">Unlock Admin Actions</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feedback Action Confirmation & Reason Modal -->
+        <div class="modal-overlay hidden" id="feedbackActionModal" role="dialog" aria-modal="true" aria-labelledby="fbActionTitle">
+          <div class="modal-card">
+            <div class="card-header-row">
+              <h3 class="card-heading" id="fbActionTitle">Confirm Status Change</h3>
+              <button type="button" class="icon-btn" data-close-modal="feedbackActionModal" aria-label="Close"><svg class="lucide lucide-sm"><use href="#ic-x"/></svg></button>
+            </div>
+            <div id="fbActionSummary" class="modal-summary-box"></div>
+            <div id="fbReasonSection" style="margin-top:12px;">
+              <strong class="card-label" id="fbReasonLabel">Reason</strong>
+              <div id="fbPresetChips" class="preset-chips-row hidden"></div>
+              <textarea id="fbReasonTextarea" class="text-input" rows="3" maxlength="500" placeholder="Enter reason for this status change..."></textarea>
+            </div>
+            <div class="alert alert-error hidden" id="fbActionError" style="margin-top:10px;"></div>
+            <div class="modal-actions">
+              <button type="button" class="btn btn-secondary btn-sm" data-close-modal="feedbackActionModal">Cancel</button>
+              <button type="button" class="btn btn-primary btn-sm" id="fbActionConfirmBtn">Confirm</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feedback Audit History Modal -->
+        <div class="modal-overlay hidden" id="feedbackAuditModal" role="dialog" aria-modal="true" aria-labelledby="fbAuditTitle">
+          <div class="modal-card modal-card-wide">
+            <div class="card-header-row">
+              <h3 class="card-heading" id="fbAuditTitle">Feedback Audit History</h3>
+              <button type="button" class="icon-btn" data-close-modal="feedbackAuditModal" aria-label="Close"><svg class="lucide lucide-sm"><use href="#ic-x"/></svg></button>
+            </div>
+            <div id="fbAuditContent"></div>
+            <div class="modal-actions">
+              <button type="button" class="btn btn-secondary btn-sm" data-close-modal="feedbackAuditModal">Close</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== MODEL DRIFT MONITORING (#drift) ==================== -->
+        <section class="tab-panel" id="panel-drift" aria-label="Model Drift Monitoring">
+          <div class="section-toolbar">
+            <div>
+              <h2 class="panel-title">Model Drift Monitoring</h2>
+              <p class="panel-subtitle">Monitors live incoming predictions against the training baseline using PSI, Jensen-Shannon divergence, confidence, and OOV rate.</p>
+            </div>
+            <div class="toolbar-actions">
+              <select id="driftWindowSelect" class="select-input">
+                <option value="50">Last 50 events</option>
+                <option value="200" selected>Last 200 events</option>
+                <option value="500">Last 500 events</option>
+              </select>
+              <button type="button" class="btn btn-secondary btn-sm" id="refreshDriftBtn">Refresh</button>
+            </div>
+          </div>
+          <div id="driftReportWrap"></div>
         </section>
 
         <!-- ==================== 8. HOW IT WORKS (#how) ==================== -->
@@ -1178,7 +1540,7 @@
             <div class="card step-card"><span class="step-num">1</span><h3>Text, Voice or Files</h3><p>Analyze text directly, record via MediaRecorder + local faster-whisper, or upload CSV, TXT, PDF, and DOCX files.</p></div>
             <div class="card step-card"><span class="step-num">2</span><h3>Clean &amp; Detect Language</h3><p>Unicode-safe preprocessing preserves Devanagari scripts, normalizes Hinglish spellings, and keeps negation words intact.</p></div>
             <div class="card step-card"><span class="step-num">3</span><h3>Hybrid TF-IDF Features</h3><p>Combines <strong>word n-grams (1–2)</strong> for phrases like <em>“not good”</em> with <strong>char n-grams (3–5)</strong> for spelling variants.</p></div>
-            <div class="card step-card"><span class="step-num">4</span><h3>Calibrated ML Classifiers</h3><p>Three real scikit-learn models predict Sentiment, Offensive Status, and 6-Class Emotion with calibrated probabilities.</p></div>
+            <div class="card step-card"><span class="step-num">4</span><h3>Calibrated ML Classifiers</h3><p>Three real scikit-learn models predict Sentiment, Offensive Status, and 8-Class Emotion with calibrated probabilities.</p></div>
           </div>
           <div class="card info-card" style="margin-top:20px;">
             <h3 class="card-heading">Live Pipeline Specifications</h3>
@@ -1218,7 +1580,7 @@
           <div class="card help-card" style="margin-top:20px;">
             <h3>Frequently Asked Questions</h3>
             <div class="faq-list">
-              <details class="faq-item"><summary>Does Sentiment AI use paid external APIs?</summary><p>No. Both sentiment analysis and local <code>faster-whisper</code> speech-to-text run 100% locally on your Flask server with zero API keys.</p></details>
+              <details class="faq-item"><summary>Does Sentiment Analyzer use paid external APIs?</summary><p>No. Both sentiment analysis and local <code>faster-whisper</code> speech-to-text run 100% locally on your Flask server with zero API keys.</p></details>
               <details class="faq-item"><summary>Why does Voice Analyzer work in Brave and Firefox now?</summary><p>It captures audio directly with <code>MediaRecorder</code> and transcribes locally on Flask instead of relying on Google's blocked browser cloud speech endpoint.</p></details>
               <details class="faq-item"><summary>Which file formats are supported?</summary><p>Single CSV mode accepts <code>.csv</code>. Multi-file &amp; folder modes accept <code>.csv</code>, <code>.txt</code>, <code>.pdf</code> (text-based), and <code>.docx</code>.</p></details>
             </div>
@@ -1229,14 +1591,14 @@
         <section class="tab-panel" id="panel-about" aria-label="About Project">
           <div class="section-toolbar">
             <div>
-              <h2 class="panel-title">About Sentiment AI</h2>
+              <h2 class="panel-title">About Sentiment Analyzer</h2>
               <p class="panel-subtitle">Architecture, technologies, and dataset summary.</p>
             </div>
           </div>
           <div class="charts-grid">
             <div class="card info-card">
-              <h3>Project Overview</h3>
-              <p><strong>Sentiment AI</strong> is a full-stack multilingual NLP web application built for real-world text, voice, and document sentiment analysis across <strong>English</strong>, <strong>Hindi</strong>, and <strong>Hinglish</strong>.</p>
+              <h3>Product Overview</h3>
+              <p><strong>Sentiment Analyzer</strong> is a full-stack multilingual voice, text, and document platform built to evaluate opinions, emotions, and expressions across <strong>English</strong>, <strong>Hindi</strong>, and <strong>Hinglish</strong>.</p>
               <div class="tech-pills">
                 <span class="tech-pill">Python 3</span>
                 <span class="tech-pill">Flask REST API</span>
@@ -1266,11 +1628,26 @@
       </main>
 
       <footer class="app-footer">
-        <p>Sentiment AI • Python, Flask, scikit-learn &amp; local faster-whisper • Multilingual NLP Suite</p>
+        <p class="footer-brand-line">
+          <svg class="footer-brand-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
+            <path d="M7.5 4h9A3.5 3.5 0 0 1 20 7.5v6a3.5 3.5 0 0 1-3.5 3.5H11l-4 3.2V17A3.5 3.5 0 0 1 4 13.5v-6A3.5 3.5 0 0 1 7.5 4z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M9 11V9M12 11V7.5M15 11V8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M8.8 13.4c1.8 1.3 4.6 1.3 6.4 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <strong>Sentiment Analyzer</strong>
+          <span aria-hidden="true">•</span>
+          <span>Python, Flask, scikit-learn &amp; local faster-whisper</span>
+        </p>
       </footer>
     </div>
   </div>
 
-  <script src="script.js?v=12"></script>
+  <script src="script.js?v=20"></script>
+  <script src="modules/explain_ui.js?v=3"></script>
+  <script src="modules/compare_ui.js?v=1"></script>
+  <script src="modules/batch_intel_ui.js?v=1"></script>
+  <script src="modules/timeline_ui.js?v=2"></script>
+  <script src="modules/lab_ui.js?v=2"></script>
+  <script src="modules/ops_ui.js?v=4"></script>
 </body>
 </html>

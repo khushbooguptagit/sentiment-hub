@@ -1,0 +1,45 @@
+text,emotion,language
+The food was excellent but the service was terrible.,angry,english
+"Camera quality is awesome, however the battery drains terribly fast.",angry,english
+"Horrible customer support, they hung up on me twice.",angry,english
+"Worst delivery experience ever, my package was crushed and delayed.",angry,english
+I was really disappointed with the build quality for this high price.,sad,english
+"Expected much better from this brand, feels like a big letdown.",sad,english
+The meal was stale and the kitchen looked filthy and unhygienic.,disgust,english
+Gross sour smell came out of the container when I opened it.,disgust,english
+Worried my card details were stolen after paying on this shady site.,fear,english
+Scared to update the app after hearing people lost all their files.,fear,english
+"Delicious food, cozy ambience, and prompt helpful staff.",happy,english
+Super satisfied with the smooth laptop performance and crisp display.,happy,english
+"Cannot wait for the new version launch next week, so hyped!",excited,english
+Thrilled to finally try this restaurant with friends tonight!,excited,english
+Did not expect such great sound quality from such tiny budget earbuds!,surprise,english
+Order arrived on Tuesday afternoon in a standard cardboard box.,neutral,english
+खाना बहुत स्वादिष्ट था लेकिन सर्विस बहुत खराब और धीमी थी।,angry,hindi
+कस्टमर केयर का व्यवहार बहुत बदतमीज और गुस्सा दिलाने वाला था।,angry,hindi
+इस कीमत के हिसाब से क्वालिटी से मैं बहुत निराश हुआ।,sad,hindi
+"उम्मीद के मुताबिक अनुभव नहीं रहा, मन उदास हो गया।",sad,hindi
+कमरा बहुत गंदा था और बाथरूम से बदबू आ रही थी।,disgust,hindi
+"बासी खाना परोसा गया, देखते ही उल्टी आने जैसी हालत हो गई।",disgust,hindi
+इस संदिग्ध वेबसाइट से पेमेंट करने में मुझे डर लग रहा है।,fear,hindi
+डेटा लीक होने की खबर सुनकर सुरक्षा की चिंता हो रही है।,fear,hindi
+"चाय और नाश्ता शानदार था, पूरा परिवार बहुत खुश हुआ।",happy,hindi
+नए फोन के फीचर्स और कैमरा देखकर बहुत संतुष्ट हूँ।,happy,hindi
+"कल के कॉन्सर्ट के लिए बहुत उत्साहित हूँ, इंतजार नहीं हो रहा।",excited,hindi
+"नया अपडेट आने वाला है, आजमाने के लिए काफी एक्साइटेड हूँ।",excited,hindi
+इतनी कम कीमत में इतनी जबरदस्त क्वालिटी देखकर चौंक गया!,surprise,hindi
+ऑर्डर बुधवार सुबह डिलीवर हुआ और पैकेट में बिल रखा था।,neutral,hindi
+Khana mast tha lekin service bilkul terrible aur slow thi.,angry,hinglish
+"Itni ghatiya customer support hai, complaint ka koi jawab nahi dete.",angry,hinglish
+Itne paise dene ke baad bhi quality ne bahut disappoint kar diya.,sad,hinglish
+"Mujhe is brand se achhi ummeed thi, par result kaafi udaas karne wala tha.",sad,hinglish
+Room bahut ganda tha aur bedsheet par ajeeb daag aur smell thi.,disgust,hinglish
+"Expired juice bhej diya, pine ka mann hi nahi kiya, ekdam ghinona.",disgust,hinglish
+Online scam ka darr lag raha hai kyunki OTP bar bar aa raha hai.,fear,hinglish
+"Account hack hone ki tension ho rahi hai, security weak lagti hai.",fear,hinglish
+"Delivery time par mili aur product quality bahut badhiya hai, khush hoon.",happy,hinglish
+Staff polite tha aur dinner ka taste ekdam shandaar tha.,happy,hinglish
+"Agle hafte ke trip ke liye bahut excited hoon, full mazaa aayega!",excited,hinglish
+"Naya flagship phone lene ka bahut craze hai, wait nahi ho raha.",excited,hinglish
+Budget price mein itna fast performance dekh ke shock reh gaya!,surprise,hinglish
+Parcel kal dopahar 3 baje aaya aur payment cash se hua.,neutral,hinglish

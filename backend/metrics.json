@@ -332,15 +332,15 @@
     "surprise",
     "neutral"
   ],
-  "emotion_dataset_size": 864,
+  "emotion_dataset_size": 1248,
   "emotion_test_size": 120,
   "emotion_test_metrics": {
-    "accuracy": 0.9167,
-    "precision_macro": 0.9214,
-    "recall_macro": 0.9167,
-    "f1_macro": 0.9164,
-    "cv_accuracy": 0.7731,
-    "cv_f1_macro": 0.7717,
+    "accuracy": 0.925,
+    "precision_macro": 0.9276,
+    "recall_macro": 0.925,
+    "f1_macro": 0.924,
+    "cv_accuracy": 0.8261,
+    "cv_f1_macro": 0.8264,
     "confusion_matrix": {
       "labels": [
         "happy",
@@ -364,22 +364,22 @@
           0
         ],
         [
-          2,
-          12,
-          0,
-          0,
           1,
-          0,
-          0,
-          0
-        ],
-        [
-          0,
-          0,
           14,
           0,
           0,
-          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          15,
+          0,
+          0,
+          0,
           0,
           0
         ],
@@ -387,10 +387,10 @@
           0,
           1,
           0,
-          13,
-          0,
-          0,
+          12,
           1,
+          1,
+          0,
           0
         ],
         [
@@ -426,12 +426,12 @@
         [
           0,
           0,
-          0,
+          1,
           0,
           1,
           0,
           0,
-          14
+          13
         ]
       ]
     },
@@ -439,20 +439,20 @@
       {
         "id": "emotion_svm",
         "name": "Hybrid TF-IDF + Calibrated Linear SVM",
-        "cv_accuracy": 0.7731,
-        "cv_f1_macro": 0.7717
+        "cv_accuracy": 0.8261,
+        "cv_f1_macro": 0.8264
       },
       {
         "id": "emotion_logreg",
         "name": "Hybrid TF-IDF + Tuned Logistic Regression",
-        "cv_accuracy": 0.7696,
-        "cv_f1_macro": 0.7667
+        "cv_accuracy": 0.8061,
+        "cv_f1_macro": 0.8059
       },
       {
         "id": "emotion_mnb",
         "name": "Hybrid TF-IDF + Multinomial Naive Bayes",
-        "cv_accuracy": 0.7488,
-        "cv_f1_macro": 0.7471
+        "cv_accuracy": 0.8013,
+        "cv_f1_macro": 0.801
       }
     ]
   }

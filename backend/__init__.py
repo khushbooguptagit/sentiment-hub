@@ -1,1 +1,1 @@
-"""Sentiment AI Flask backend package."""
+"""Sentiment Analyzer Flask backend package."""

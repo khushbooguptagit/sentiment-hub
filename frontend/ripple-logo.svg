@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="Sentiment Analyzer logo">
+  <defs>
+    <linearGradient id="saBg" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1F3A"/>
+      <stop offset="56%" stop-color="#12436B"/>
+      <stop offset="100%" stop-color="#0E7478"/>
+    </linearGradient>
+    <linearGradient id="saArc" x1="17" y1="26" x2="31" y2="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7DD3FC"/>
+      <stop offset="100%" stop-color="#5EEAD4"/>
+    </linearGradient>
+  </defs>
+  <!-- Badge surface -->
+  <rect x="0.75" y="0.75" width="46.5" height="46.5" rx="12" fill="url(#saBg)" stroke="rgba(186,230,253,0.24)" stroke-width="1.5"/>
+  <!-- Speech bubble (opinions & expressions) -->
+  <path
+    d="M 16 11 H 32 A 6 6 0 0 1 38 17 V 25 A 6 6 0 0 1 32 31 H 21.5 L 14.5 36.8 V 30.8 A 6 6 0 0 1 10 25 V 17 A 6 6 0 0 1 16 11 Z"
+    fill="rgba(255,255,255,0.06)"
+    stroke="#F0F9FF"
+    stroke-width="2"
+    stroke-linejoin="round"
+    stroke-linecap="round"
+  />
+  <!-- Analytical sentiment bars -->
+  <rect x="17" y="17.5" width="2.8" height="5.5" rx="1.4" fill="#7DD3FC"/>
+  <rect x="22.6" y="15" width="2.8" height="8" rx="1.4" fill="#F0F9FF"/>
+  <rect x="28.2" y="16.5" width="2.8" height="6.5" rx="1.4" fill="#5EEAD4"/>
+  <!-- Subtle emotion indicator curve -->
+  <path
+    d="M 18 25.5 Q 24 28.6 30 25.5"
+    fill="none"
+    stroke="url(#saArc)"
+    stroke-width="1.85"
+    stroke-linecap="round"
+  />
+</svg>

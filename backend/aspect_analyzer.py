@@ -132,6 +132,9 @@ def extract_aspect_sentiments(
                     "emoji": pred["emoji"],
                     "confidence": pred["confidence"],
                     "confidence_percent": pred["confidence_percent"],
+                    "emotion": pred.get("emotion"),
+                    "emotion_label": pred.get("emotion_label"),
+                    "emotion_emoji": pred.get("emotion_emoji"),
                 }
             )
 

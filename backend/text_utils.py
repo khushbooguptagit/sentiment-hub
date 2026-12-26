@@ -433,22 +433,80 @@ def clean_text(text: str) -> str:
     return text
 
 
+# Unsupported non-Latin / non-Devanagari scripts (Unicode ranges)
+UNSUPPORTED_SCRIPTS: tuple[tuple[str, str], ...] = (
+    ("Arabic / Urdu", r"[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]"),
+    ("Bengali", r"[\u0980-\u09FF]"),
+    ("Gurmukhi (Punjabi)", r"[\u0A00-\u0A7F]"),
+    ("Gujarati", r"[\u0A80-\u0AFF]"),
+    ("Odia", r"[\u0B00-\u0B7F]"),
+    ("Tamil", r"[\u0B80-\u0BFF]"),
+    ("Telugu", r"[\u0C00-\u0C7F]"),
+    ("Kannada", r"[\u0C80-\u0CFF]"),
+    ("Malayalam", r"[\u0D00-\u0D7F]"),
+    ("Thai", r"[\u0E00-\u0E7F]"),
+    ("Cyrillic", r"[\u0400-\u04FF]"),
+    ("Greek", r"[\u0370-\u03FF]"),
+    ("Hebrew", r"[\u0590-\u05FF]"),
+    ("Chinese / Japanese (CJK)", r"[\u4E00-\u9FFF\u3040-\u30FF]"),
+    ("Korean (Hangul)", r"[\uAC00-\uD7AF]"),
+)
+_UNSUPPORTED_SCRIPT_RES = [(name, re.compile(pat)) for name, pat in UNSUPPORTED_SCRIPTS]
+ACCENTED_LATIN_RE = re.compile(r"[àáâãäåçèéêëìíîïñòóôõöùúûüýÿßœæčćđšžłńśźż]", re.IGNORECASE)
+NON_EN_LATIN_MARKERS = {
+    "el", "la", "los", "las", "una", "pero", "muy", "está", "están", "gracias", "bueno", "malo",
+    "le", "les", "des", "une", "est", "sont", "mais", "très", "merci", "bonjour", "pas", "avec",
+    "der", "die", "das", "und", "ist", "nicht", "sehr", "danke", "aber", "gut", "schlecht",
+    "não", "muito", "obrigado", "muito", "bom", "ruim", "você", "está", "com",
+    "non", "sono", "molto", "grazie", "ciao", "buono", "cattivo", "con", "perché",
+}
+
+
 def detect_language(text: str, language_hint: str = "auto") -> dict[str, object]:
-    """Detect whether input is English, Hindi (Devanagari), or Hinglish.
+    """Detect whether input is English, Hindi (Devanagari), Hinglish, or unsupported.
 
     Returns a dict with:
     - language: 'english' | 'hindi' | 'hinglish'
     - language_label: human-readable label
     - language_mode: 'auto' | explicit override
     - is_mixed: True if both Devanagari and Latin scripts are present
+    - language_supported: False if dominant script/language is outside EN/HI/HING
+    - detected_script: 'latin' | 'devanagari' | 'mixed' | 'unsupported'
+    - language_confidence: estimated routing confidence (0.0-1.0)
+    - language_warning: explanatory message when unsupported, else None
     """
+    raw = text or ""
     hint = (language_hint or "auto").strip().lower()
     if hint not in SUPPORTED_LANGUAGES:
         hint = "auto"
 
-    dev_chars = len(DEVANAGARI_RE.findall(text or ""))
-    latin_chars = len(LATIN_LETTER_RE.findall(text or ""))
+    dev_chars = len(DEVANAGARI_RE.findall(raw))
+    latin_chars = len(LATIN_LETTER_RE.findall(raw))
     is_mixed = dev_chars > 0 and latin_chars > 0
+
+    unsupported_hits: list[tuple[str, int]] = []
+    for name, regex in _UNSUPPORTED_SCRIPT_RES:
+        cnt = len(regex.findall(raw))
+        if cnt > 0:
+            unsupported_hits.append((name, cnt))
+    unsupported_total = sum(cnt for _, cnt in unsupported_hits)
+    supported_alpha = dev_chars + latin_chars
+    total_alpha = supported_alpha + unsupported_total
+
+    language_supported = True
+    language_warning: str | None = None
+    detected_script = "mixed" if is_mixed else ("devanagari" if dev_chars > 0 else "latin")
+    language_confidence = 0.85
+
+    if unsupported_total > 0 and unsupported_total >= max(2, supported_alpha * 0.5):
+        dom_script = max(unsupported_hits, key=lambda kv: kv[1])[0]
+        language_supported = False
+        detected_script = "unsupported"
+        language_confidence = round(unsupported_total / max(1, total_alpha), 2)
+        language_warning = (
+            f"Detected {dom_script} script, which is outside the trained English, Hindi (Devanagari), "
+            "and Hinglish pipeline. Results may be unreliable."
+        )
 
     if hint != "auto":
         return {
@@ -456,19 +514,25 @@ def detect_language(text: str, language_hint: str = "auto") -> dict[str, object]
             "language_label": LANGUAGE_LABELS[hint],
             "language_mode": hint,
             "is_mixed": is_mixed,
+            "language_supported": language_supported,
+            "detected_script": detected_script,
+            "language_confidence": 1.0 if language_supported else language_confidence,
+            "language_warning": language_warning,
         }
 
     if dev_chars > 0 and dev_chars >= max(1, latin_chars * 0.2):
         lang = "hindi"
+        if language_supported:
+            language_confidence = round(min(0.99, 0.72 + (dev_chars / max(1, dev_chars + latin_chars)) * 0.27), 2)
     else:
-        # Check cleaned tokens for Roman Hindi / Hinglish markers
-        cleaned = clean_text(text)
+        cleaned = clean_text(raw)
         tokens = [t for t in cleaned.split() if LATIN_LETTER_RE.search(t)]
         if not tokens:
             lang = "hindi" if dev_chars > 0 else "english"
+            if language_supported:
+                language_confidence = 0.5
         else:
             marker_hits = sum(1 for t in tokens if t in HINGLISH_MARKERS)
-            # Strong single-word Hinglish cues like 'nahi', 'bekar', 'kharab', 'mast', 'badhiya'
             strong_cues = {
                 "nahi", "bahut", "achha", "achhi", "achhe", "kharab", "bekar",
                 "badhiya", "mast", "shandaar", "kamaal", "zabardast", "ghatiya",
@@ -485,12 +549,32 @@ def detect_language(text: str, language_hint: str = "auto") -> dict[str, object]
             ratio = marker_hits / len(tokens)
             if marker_hits >= 2 or has_strong_cue or ratio >= 0.34:
                 lang = "hinglish"
+                if language_supported:
+                    language_confidence = round(min(0.98, 0.65 + ratio * 0.33 + (0.1 if has_strong_cue else 0.0)), 2)
             else:
                 lang = "english"
+                # Check for high-signal non-English Latin languages (e.g. ES/FR/DE/PT/IT)
+                raw_words = re.findall(r"[a-zA-Zàáâãäåçèéêëìíîïñòóôõöùúûüýÿßœæ]+", raw.lower())
+                accent_hits = len(ACCENTED_LATIN_RE.findall(raw))
+                foreign_hits = sum(1 for w in raw_words if w in NON_EN_LATIN_MARKERS)
+                if language_supported and len(raw_words) >= 3 and (foreign_hits >= 2 or (accent_hits >= 2 and foreign_hits >= 1)):
+                    if foreign_hits / max(1, len(raw_words)) >= 0.25 or accent_hits / max(1, latin_chars) >= 0.06:
+                        language_supported = False
+                        language_confidence = round(min(0.95, 0.55 + (foreign_hits / max(1, len(raw_words))) * 0.4), 2)
+                        language_warning = (
+                            "Text appears to use an unsupported Latin-script language (not English or Hinglish). "
+                            "Model predictions are trained only for English, Hindi, and Hinglish."
+                        )
+                elif language_supported:
+                    language_confidence = round(min(0.97, 0.72 + (1 - ratio) * 0.22), 2)
 
     return {
         "language": lang,
         "language_label": LANGUAGE_LABELS[lang],
         "language_mode": "auto",
         "is_mixed": is_mixed,
+        "language_supported": language_supported,
+        "detected_script": detected_script,
+        "language_confidence": language_confidence,
+        "language_warning": language_warning,
     }
