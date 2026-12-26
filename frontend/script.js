@@ -1320,6 +1320,7 @@ function renderVoiceResult(data) {
 
   document.getElementById("voiceResultCard").classList.remove("hidden");
   voiceResetBtn.classList.remove("hidden");
+  if (typeof window.onVoiceResultRendered === "function") window.onVoiceResultRendered(data);
 }
 
 analyzeVoiceBtn.addEventListener("click", async () => {

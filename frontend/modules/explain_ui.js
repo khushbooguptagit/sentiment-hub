@@ -8,6 +8,7 @@
       .replace(/"/g, "&quot;");
 
   let lastAnalyzedResult = null;
+  let lastVoiceResult = null;
 
   function renderUnsupportedLangWarning(data) {
     const box = document.getElementById("langWarningBanner");
@@ -163,11 +164,11 @@
     }
   }
 
-  function setupInlineFeedback() {
-    const toggleBtn = document.getElementById("reportWrongBtn");
-    const form = document.getElementById("inlineFeedbackForm");
-    const submitBtn = document.getElementById("submitFeedbackBtn");
-    const msgEl = document.getElementById("inlineFeedbackMsg");
+  function wireInlineFeedback(cfg) {
+    const toggleBtn = document.getElementById(cfg.toggleId);
+    const form = document.getElementById(cfg.formId);
+    const submitBtn = document.getElementById(cfg.submitId);
+    const msgEl = document.getElementById(cfg.msgId);
     if (!toggleBtn || !form || !submitBtn) return;
 
     toggleBtn.addEventListener("click", () => {
@@ -176,24 +177,25 @@
     });
 
     submitBtn.addEventListener("click", async () => {
-      if (!lastAnalyzedResult) return;
-      const sel = document.getElementById("feedbackCorrectedSelect");
-      const emoSel = document.getElementById("feedbackCorrectedEmotionSelect");
-      const notesEl = document.getElementById("feedbackNotesInput");
+      const targetResult = cfg.getResult();
+      if (!targetResult) return;
+      const sel = document.getElementById(cfg.sentimentId);
+      const emoSel = document.getElementById(cfg.emotionId);
+      const notesEl = document.getElementById(cfg.notesId);
       submitBtn.disabled = true;
       try {
         const res = await fetch(`${window.API_BASE || ""}/api/feedback`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            text: lastAnalyzedResult.text,
-            predicted_sentiment: lastAnalyzedResult.sentiment,
-            predicted_confidence: lastAnalyzedResult.confidence,
-            predicted_emotion: lastAnalyzedResult.emotion || "",
-            predicted_emotion_confidence: lastAnalyzedResult.emotion_confidence || 0,
+            text: targetResult.text,
+            predicted_sentiment: targetResult.sentiment,
+            predicted_confidence: targetResult.confidence,
+            predicted_emotion: targetResult.emotion || "",
+            predicted_emotion_confidence: targetResult.emotion_confidence || 0,
             corrected_sentiment: sel ? sel.value : "neutral",
             corrected_emotion: emoSel ? emoSel.value : "",
-            language: lastAnalyzedResult.language || "english",
+            language: targetResult.language || "english",
             notes: notesEl ? notesEl.value : "",
           }),
         });
@@ -216,6 +218,29 @@
       } finally {
         submitBtn.disabled = false;
       }
+    });
+  }
+
+  function setupInlineFeedback() {
+    wireInlineFeedback({
+      toggleId: "reportWrongBtn",
+      formId: "inlineFeedbackForm",
+      submitId: "submitFeedbackBtn",
+      msgId: "inlineFeedbackMsg",
+      sentimentId: "feedbackCorrectedSelect",
+      emotionId: "feedbackCorrectedEmotionSelect",
+      notesId: "feedbackNotesInput",
+      getResult: () => lastAnalyzedResult,
+    });
+    wireInlineFeedback({
+      toggleId: "voiceReportWrongBtn",
+      formId: "voiceFeedbackForm",
+      submitId: "voiceSubmitFeedbackBtn",
+      msgId: "voiceFeedbackMsg",
+      sentimentId: "voiceFeedbackCorrectedSelect",
+      emotionId: "voiceFeedbackCorrectedEmotionSelect",
+      notesId: "voiceFeedbackNotesInput",
+      getResult: () => lastVoiceResult,
     });
   }
 
@@ -308,6 +333,14 @@
     const form = document.getElementById("inlineFeedbackForm");
     if (form) form.classList.add("hidden");
     const msgEl = document.getElementById("inlineFeedbackMsg");
+    if (msgEl) msgEl.classList.add("hidden");
+  };
+
+  window.onVoiceResultRendered = function (data) {
+    lastVoiceResult = data;
+    const form = document.getElementById("voiceFeedbackForm");
+    if (form) form.classList.add("hidden");
+    const msgEl = document.getElementById("voiceFeedbackMsg");
     if (msgEl) msgEl.classList.add("hidden");
   };
 
