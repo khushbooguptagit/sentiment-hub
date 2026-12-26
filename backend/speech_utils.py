@@ -106,10 +106,16 @@ def load_whisper_model() -> Any:
         try:
             from faster_whisper import WhisperModel
         except ImportError as exc:
-            _model_load_error = (
-                "Local speech-to-text library (faster-whisper) is not installed. "
-                "Run `pip install faster-whisper` inside the backend virtual environment."
-            )
+            if os.getenv("VERCEL") or os.getenv("VERCEL_ENV"):
+                _model_load_error = (
+                    "Server audio file transcription is unavailable on the cloud deployment. "
+                    "Please refresh and use live microphone recording in Chrome or Edge, or paste text below."
+                )
+            else:
+                _model_load_error = (
+                    "Offline server speech-to-text is not configured on this machine. "
+                    "Use live microphone recording in Chrome or Edge, or type/paste text below."
+                )
             raise SpeechTranscriptionError(_model_load_error) from exc
 
         cfg = get_whisper_config()

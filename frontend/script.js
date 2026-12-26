@@ -58,8 +58,16 @@ function getSpeechRecognitionCtor() {
 function hasBrowserSpeechSupport() {
   return Boolean(getSpeechRecognitionCtor());
 }
+function isLocalHostEnv() {
+  const h = window.location.hostname;
+  return h === "127.0.0.1" || h === "localhost" || h === "" || window.location.protocol === "file:";
+}
 function shouldUseBrowserSpeech() {
-  return Boolean(backendSttInfo && backendSttInfo.available === false && hasBrowserSpeechSupport());
+  if (!hasBrowserSpeechSupport()) return false;
+  if (backendSttInfo && backendSttInfo.available === false) return true;
+  // On cloud deployments (e.g. Vercel), use browser speech immediately even before /api/health returns
+  if (!isLocalHostEnv() && (!backendSttInfo || !backendSttInfo.available)) return true;
+  return false;
 }
 
 // Tooltip
@@ -898,11 +906,30 @@ async function uploadAndTranscribeAudio(blobOrFile, filename, mode) {
       }
     }
   } catch (err) {
-    const msg = err instanceof TypeError
+    const rawMsg = err instanceof TypeError
       ? "Cannot reach the Flask backend (/api/transcribe). Make sure python app.py is running."
       : (err.message || "Audio transcription failed.");
-    showVoiceError(mode, msg);
-    if (mode === "studio") voiceInterimText.classList.add("hidden");
+    if (/faster-whisper|not installed|unavailable on the cloud/i.test(rawMsg)) {
+      backendSttInfo = Object.assign({}, backendSttInfo || {}, { available: false });
+      syncVoiceSupportUI();
+      const friendly = hasBrowserSpeechSupport()
+        ? "Live Browser Voice Recognition is now ready! Please click Start Recording again (no server install needed)."
+        : "Server audio transcription is unavailable on the cloud deployment. Please use Chrome or Edge for live mic input, or type/paste text below.";
+      if (mode === "studio") {
+        voiceInterimText.classList.add("hidden");
+        setVoiceStatus(hasBrowserSpeechSupport() ? "ready" : "error", hasBrowserSpeechSupport() ? "Ready to record" : "Use Chrome/Edge or type text");
+        voiceErrorAlert.classList.add("hidden");
+        voiceSuccessAlert.classList.add("hidden");
+        if (hasBrowserSpeechSupport()) showVoiceSuccess("studio", friendly);
+        else showVoiceError("studio", friendly);
+      } else {
+        inlineVoiceStatus.textContent = friendly;
+        inlineVoiceStatus.className = "alert alert-info";
+      }
+    } else {
+      showVoiceError(mode, rawMsg);
+      if (mode === "studio") voiceInterimText.classList.add("hidden");
+    }
   } finally {
     isProcessingAudio = false;
     analyzeVoiceBtn.disabled = false;
